@@ -31,3 +31,6 @@ storybook-static/
 
 # screenshots output
 docs/screenshots/*.png
+
+# TypeScript build cache
+*.tsbuildinfo
