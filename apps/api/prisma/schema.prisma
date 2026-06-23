@@ -1,0 +1,177 @@
+// NextPlay Collective — data model
+// PostgreSQL via Prisma. Sensitive demographic fields are stored ENCRYPTED
+// (AES-256-GCM ciphertext strings), never in plaintext.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ATHLETE
+  BRAND
+  ADMIN
+}
+
+enum IncomeRange {
+  UNDER_25K
+  R25K_50K
+  R50K_100K
+  R100K_250K
+  OVER_250K
+}
+
+enum ContractType {
+  ONE_OFF
+  SHORT_TERM
+  LONG_TERM
+  AMBASSADOR
+  AFFILIATE
+  APPEARANCE
+}
+
+enum OpportunityType {
+  SOCIAL_POST
+  PRODUCT_SEEDING
+  EVENT_APPEARANCE
+  BRAND_AMBASSADOR
+  CONTENT_SERIES
+  AUTOGRAPH_SIGNING
+  CHARITY
+}
+
+enum CampaignStatus {
+  DRAFT
+  ACTIVE
+  PAUSED
+  COMPLETED
+  CANCELLED
+}
+
+model User {
+  id           String         @id @default(cuid())
+  email        String         @unique
+  passwordHash String
+  role         Role
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  athlete      AthleteProfile?
+  brand        BrandProfile?
+}
+
+model AthleteProfile {
+  id               String   @id @default(cuid())
+  userId           String?  @unique
+  user             User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  name             String
+  photoUrl         String?
+  bio              String?
+  school           String?
+
+  // multi-entry / multi-select (Postgres native arrays)
+  sports           String[] @default([])
+  degrees          String[] @default([])
+  values           String[] @default([])
+  geographicFocus  String[] @default([]) // free-text / tags
+  targetAudience   String[] @default([])
+  contractTypes    ContractType[]    @default([])
+  opportunityTypes OpportunityType[] @default([])
+
+  // audience / analytics
+  audienceFit      Int      @default(0) // 0-100 self/seed-rated fit score
+  followers        Int      @default(0)
+  engagementRate   Float    @default(0) // percent, e.g. 4.2
+  incomeRange      IncomeRange?
+  budgetMin        Int?     // desired deal value floor (USD)
+  budgetMax        Int?
+
+  // OPTIONAL sensitive demographics — stored as AES-256-GCM ciphertext.
+  // Only populated when demographicsConsent = true (GDPR-style consent).
+  demographicsConsent Boolean @default(false)
+  genderIdentityEnc   String? // ciphertext
+  raceEnc             String? // ciphertext
+  ethnicityEnc        String? // ciphertext
+
+  matches          Match[]
+  campaigns        Campaign[]
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([followers])
+}
+
+model BrandProfile {
+  id               String   @id @default(cuid())
+  userId           String?  @unique
+  user             User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  name             String
+  logoUrl          String?
+  description      String?
+  industry         String?
+  campaignGoal     String?
+
+  targetAudience   String[] @default([])
+  geographicFocus  String[] @default([]) // free-text / tags
+  interestAreas    String[] @default([]) // tags
+  interestFreeText String?
+  values           String[] @default([])
+  contractTypes    ContractType[]    @default([])
+  opportunityTypes OpportunityType[] @default([])
+
+  budgetMin        Int?
+  budgetMax        Int?
+
+  matches          Match[]
+  campaigns        Campaign[]
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+// Precomputed rule-based match between an athlete and a brand.
+model Match {
+  id          String   @id @default(cuid())
+  athleteId   String
+  brandId     String
+  athlete     AthleteProfile @relation(fields: [athleteId], references: [id], onDelete: Cascade)
+  brand       BrandProfile   @relation(fields: [brandId], references: [id], onDelete: Cascade)
+
+  score       Float    // 0-100 weighted total
+  breakdown   Json     // per-criterion sub-scores { audienceFit, sport, geography, values, budget, opportunity }
+  explanation String   // human-readable "why this matched" sentence
+  createdAt   DateTime @default(now())
+
+  @@unique([athleteId, brandId])
+  @@index([athleteId, score])
+  @@index([brandId, score])
+}
+
+model Campaign {
+  id         String   @id @default(cuid())
+  brandId    String
+  athleteId  String?
+  brand      BrandProfile    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  athlete    AthleteProfile? @relation(fields: [athleteId], references: [id], onDelete: SetNull)
+
+  name       String
+  status     CampaignStatus @default(DRAFT)
+  budget     Int?
+  startDate  DateTime?
+  endDate    DateTime?
+  notes      String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+// Raw audit trail of interest-form submissions (before/independent of account creation).
+model InterestSubmission {
+  id        String   @id @default(cuid())
+  type      Role     // ATHLETE or BRAND
+  payload   Json
+  createdAt DateTime @default(now())
+}
