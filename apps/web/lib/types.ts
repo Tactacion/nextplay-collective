@@ -250,6 +250,7 @@ export type BrandProfile = {
   targetAudience: string[];
   geographicFocus: string[];
   interestAreas: string[];
+  interestFreeText?: string;
   values: string[];
   contractTypes: ContractType[];
   opportunityTypes: OpportunityType[];

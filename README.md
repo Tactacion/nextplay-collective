@@ -123,6 +123,33 @@ nextplay-collective/
 | **UI Testing** | Storybook | 8 | CSF3 format, Next.js addon |
 | **Screenshots** | Playwright | latest | Optional, guarded install check |
 
+## Offline Mode (no backend required)
+
+NextPlay Collective ships an **offline mode** so the entire app runs client-side
+with **no Express server and no PostgreSQL** — ideal for a zero-config static deploy
+on Vercel/Netlify or a quick demo. It uses an embedded snapshot of the seed data
+(`apps/web/lib/offline/dataset.ts`) plus a faithful client-side port of the matching
+engine (`apps/web/lib/offline/engine.ts`), so matches and "why this matched"
+explanations are computed in the browser. New form submissions are matched live and
+persisted to `localStorage`.
+
+Controlled by `NEXT_PUBLIC_OFFLINE` (in `apps/web/.env.local` or your host's env):
+
+| Value | Behavior |
+|-------|----------|
+| `"true"` (default) | **Fully offline** — embedded dataset + client matching engine. No network calls. |
+| `"false"` | **Live API only** — talks to the Express backend at `NEXT_PUBLIC_API_URL`. |
+| unset | **Auto** — try the live API, fall back to offline on a network error. |
+
+To run offline (no DB, no API needed):
+```bash
+npm install
+echo 'NEXT_PUBLIC_OFFLINE="true"' > apps/web/.env.local
+npm run dev:web        # → http://localhost:3000
+```
+Demo logins still work offline (`athlete@demo.com` / `brand@demo.com`, any password).
+For the full live backend instead, set `NEXT_PUBLIC_OFFLINE="false"` and follow **Local Setup** below.
+
 ## Local Setup
 
 ### Prerequisites

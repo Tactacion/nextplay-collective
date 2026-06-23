@@ -7,25 +7,27 @@ const OUT = "/Users/revanshphull/nextplay-collective/docs/screenshots";
 mkdirSync(OUT, { recursive: true });
 
 // Get a demo athlete token + profile id for the dashboard shot
-async function loginToken(email) {
+// Offline-first: read seed ids straight from the embedded dataset (no API needed).
+import { readFileSync } from "node:fs";
+function datasetIds() {
   try {
-    const r = await fetch(`${API}/api/auth/login`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password: "password123" }),
-    });
-    return (await r.json()).token || null;
+    const src = readFileSync(
+      "/Users/revanshphull/nextplay-collective/apps/web/lib/offline/dataset.ts",
+      "utf8"
+    );
+    const athBlock = src.split("SEED_BRANDS")[0];
+    const brdBlock = src.split("SEED_BRANDS")[1] || "";
+    const aId = (athBlock.match(/"id":\s*"([a-z0-9_]+)"/) || [])[1];
+    const bId = (brdBlock.match(/"id":\s*"([a-z0-9_]+)"/) || [])[1];
+    return { athleteId: aId, brandId: bId };
   } catch {
-    return null;
+    return { athleteId: "", brandId: "" };
   }
 }
-
-const token = await loginToken("athlete@demo.com");
-const brandToken = await loginToken("brand@demo.com");
-const aList = await (await fetch(`${API}/api/athletes?take=50`)).json().catch(() => ({ items: [] }));
-const athleteId = (aList.items || []).find((a) => a.userId)?.id || (aList.items || [])[0]?.id;
-const bList = await (await fetch(`${API}/api/brands?take=50`)).json().catch(() => ({ items: [] }));
-const brandId = (bList.items || []).find((b) => b.userId)?.id || (bList.items || [])[0]?.id;
+const { athleteId, brandId } = datasetIds();
+// Offline tokens just need the shape offline-<ROLE>-<profileId>
+const token = `offline-ATHLETE-${athleteId}`;
+const brandToken = `offline-BRAND-${brandId}`;
 
 const EXEC =
   "/Users/revanshphull/Library/Caches/ms-playwright/chromium-1208/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing";
