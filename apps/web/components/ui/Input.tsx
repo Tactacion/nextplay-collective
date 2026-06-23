@@ -6,7 +6,7 @@
  * Error text slot, helper text
  */
 
-import React, { useState } from "react";
+import React, { useState, useId } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 
@@ -22,9 +22,10 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
     { className, label, error, helperText, id, onFocus, onBlur, ...props },
     ref
   ) => {
+    const generatedId = useId();
     const [isFocused, setIsFocused] = useState(false);
     const [hasValue, setHasValue] = useState(!!props.value);
-    const computedId = id || `input-${Math.random().toString(36).substr(2, 9)}`;
+    const computedId = id || `input-${generatedId}`;
 
     const handleFocus = (e: React.FocusEvent<HTMLInputElement>) => {
       setIsFocused(true);

@@ -171,10 +171,8 @@ export const FeaturedMatches: React.FC = () => {
           transition={{ duration: 0.6 }}
           className="mb-12 md:mb-16 text-center"
         >
-          <p className="text-volt text-sm md:text-base font-semibold uppercase tracking-kicker mb-3">
-            Real Connections
-          </p>
-          <h2 className="font-display text-4xl md:text-5xl font-bold uppercase mb-4 tracking-headline">
+          <span className="kicker mb-3">Real Connections</span>
+          <h2 className="font-display text-4xl md:text-5xl font-bold uppercase mb-4 tracking-headline text-chalk">
             Featured Matches
           </h2>
           <p className="text-chalk-dim text-lg max-w-2xl mx-auto">
@@ -194,12 +192,10 @@ export const FeaturedMatches: React.FC = () => {
             <motion.div
               key={match.id}
               variants={cardVariants}
-              whileHover={{ y: -8 }}
-              transition={{ duration: 0.3 }}
-              className="group relative rounded-xl overflow-hidden border border-line bg-ink hover:border-blaze/50 transition-colors"
+              className="group relative panel brut-hover overflow-hidden h-full flex flex-col"
             >
               {/* Card content */}
-              <div className="p-5 md:p-6 h-full flex flex-col">
+              <div className="p-6 md:p-8 h-full flex flex-col">
                 {/* Athletes and brands mini display */}
                 <div className="flex items-start justify-between mb-5">
                   {/* Athlete */}
@@ -249,10 +245,10 @@ export const FeaturedMatches: React.FC = () => {
                 </div>
 
                 {/* Stats */}
-                <div className="grid grid-cols-2 gap-4 mb-5">
+                <div className="grid grid-cols-2 gap-6 mb-5">
                   <div>
                     <p className="text-chalk-dim text-xs uppercase tracking-wider mb-1">Followers</p>
-                    <p className="text-volt font-display font-bold text-lg">
+                    <p className="text-chalk font-display font-bold text-lg">
                       {formatNumber(match.athlete.followers)}
                     </p>
                   </div>
@@ -267,7 +263,7 @@ export const FeaturedMatches: React.FC = () => {
                 </div>
 
                 {/* Match reason */}
-                <p className="text-chalk-dim text-sm leading-relaxed mb-4 flex-grow">
+                <p className="text-chalk-dim text-base leading-relaxed mb-4 flex-grow">
                   {match.reason}
                 </p>
 

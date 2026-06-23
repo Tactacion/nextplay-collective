@@ -51,25 +51,29 @@ export const FormShell: React.FC<FormShellProps> = ({
     <div className="min-h-screen bg-ink flex flex-col">
       {/* Header with progress */}
       <div className="sticky top-0 z-40 bg-ink border-b border-line">
-        <div className="max-w-2xl mx-auto px-4 py-6">
-          <div className="flex items-center justify-between mb-4">
+        <div className="max-w-2xl mx-auto px-4 py-8">
+          <div className="flex items-center justify-between mb-6">
             <div>
-              <h1 className="text-2xl font-display font-bold text-chalk">
+              <h1 className="text-4xl md:text-5xl font-display font-bold text-chalk tracking-tight leading-tight">
                 {title}
               </h1>
               {description && (
-                <p className="text-chalk-dim text-sm mt-1">{description}</p>
+                <p className="text-chalk-dim text-base mt-2 max-w-lg leading-relaxed">{description}</p>
               )}
             </div>
-            <div className="text-sm text-chalk-dim font-medium">
-              Step {currentStep} of {totalSteps}
-            </div>
+            <motion.div
+              className="text-sm text-chalk font-semibold whitespace-nowrap ml-4"
+              animate={{ opacity: progress > 50 ? 1 : 0.7 }}
+              transition={{ duration: 0.3 }}
+            >
+              Step {currentStep}/{totalSteps}
+            </motion.div>
           </div>
 
           {/* Progress bar */}
-          <div className="h-1.5 bg-surface-2 rounded-full overflow-hidden">
+          <div className="h-2.5 bg-surface-2 rounded-brut border-2 border-line overflow-hidden shadow-brut">
             <motion.div
-              className="h-full bg-gradient-to-r from-blaze to-volt"
+              className="h-full bg-blaze relative"
               initial={{ width: 0 }}
               animate={{ width: `${progress}%` }}
               transition={{ duration: 0.5, ease: "easeOut" }}
@@ -102,13 +106,8 @@ export const FormShell: React.FC<FormShellProps> = ({
                     delay: 0.2
                   }}
                 >
-                  <div className="relative">
-                    <motion.div
-                      className="absolute inset-0 bg-volt/20 rounded-full blur-xl"
-                      animate={{ scale: [1, 1.2, 1] }}
-                      transition={{ duration: 2, repeat: Infinity }}
-                    />
-                    <CheckCircle2 size={80} className="text-volt relative z-10" />
+                  <div className="relative p-4 bg-volt border-[3px] border-line rounded-brut shadow-brut-lg">
+                    <CheckCircle2 size={80} className="text-black" />
                   </div>
                 </motion.div>
 

@@ -1,9 +1,9 @@
 "use client";
 
 /**
- * NextPlay Collective — Logo component
- * Animated SVG wordmark/mark for "NextPlay"
- * Stylized play-button / forward-chevron motif in blaze->volt gradient
+ * NextPlay Collective — Logo component (NEO-BRUTALIST)
+ * Brutalist wordmark: play-triangle solid block inside a bordered box
+ * No gradients, flat solid blaze fill, thick border
  */
 
 import React from "react";
@@ -29,22 +29,26 @@ export const Logo = React.forwardRef<SVGSVGElement, LogoProps>(
           initial="rest"
           whileHover={animated ? "hover" : undefined}
         >
-          <defs>
-            <linearGradient id="npc-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="rgb(255, 77, 46)" /> {/* blaze */}
-              <stop offset="100%" stopColor="rgb(200, 255, 0)" /> {/* volt */}
-            </linearGradient>
-          </defs>
+          {/* Brutalist bordered box */}
+          <rect
+            x="4"
+            y="4"
+            width="32"
+            height="32"
+            fill="none"
+            stroke="rgb(17, 17, 17)"
+            strokeWidth="3"
+          />
 
-          {/* Play button / forward chevron */}
+          {/* Play triangle - flat blaze solid block */}
           <motion.polygon
-            points="12,10 12,30 28,20"
-            fill="url(#npc-gradient)"
+            points="14,10 14,30 28,20"
+            fill="rgb(255, 84, 54)"
             variants={
               animated
                 ? {
                     rest: { scale: 1 },
-                    hover: { scale: 1.1 }
+                    hover: { scale: 1.08 }
                   }
                 : {}
             }
@@ -62,48 +66,52 @@ export const Logo = React.forwardRef<SVGSVGElement, LogoProps>(
         initial="rest"
         whileHover={animated ? "hover" : undefined}
       >
-        <defs>
-          <linearGradient id="npc-text-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="rgb(255, 77, 46)" /> {/* blaze */}
-            <stop offset="100%" stopColor="rgb(200, 255, 0)" /> {/* volt */}
-          </linearGradient>
-        </defs>
+        {/* Brutalist bordered box around play mark */}
+        <rect
+          x="2"
+          y="4"
+          width="24"
+          height="32"
+          fill="none"
+          stroke="rgb(17, 17, 17)"
+          strokeWidth="3"
+        />
 
-        {/* Play mark */}
+        {/* Play triangle - flat blaze solid block */}
         <motion.polygon
           points="8,10 8,30 18,20"
-          fill="url(#npc-text-gradient)"
+          fill="rgb(255, 84, 54)"
           variants={
             animated
               ? {
                   rest: { scale: 1, translateX: 0 },
-                  hover: { scale: 1.15, translateX: 2 }
+                  hover: { scale: 1.08, translateX: 2 }
                 }
               : {}
           }
           transition={{ duration: 0.3 }}
         />
 
-        {/* NextPlay text */}
+        {/* NextPlay text - uppercase bold */}
         <motion.text
-          x="24"
-          y="27"
+          x="32"
+          y="28"
           fontFamily="Archivo, system-ui, sans-serif"
-          fontSize="20"
-          fontWeight="800"
-          letterSpacing="-0.5"
-          fill="rgb(244, 247, 250)" /* chalk */
+          fontSize="18"
+          fontWeight="900"
+          letterSpacing="0.5"
+          fill="rgb(17, 17, 17)"
           variants={
             animated
               ? {
-                  rest: { opacity: 1, letterSpacing: "-0.5px" },
-                  hover: { opacity: 1, letterSpacing: "0.5px" }
+                  rest: { opacity: 1, letterSpacing: "0.5px" },
+                  hover: { opacity: 1, letterSpacing: "1.2px" }
                 }
               : {}
           }
           transition={{ duration: 0.3 }}
         >
-          NextPlay
+          NEXTPLAY
         </motion.text>
       </motion.svg>
     );

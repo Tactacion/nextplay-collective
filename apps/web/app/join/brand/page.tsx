@@ -180,6 +180,17 @@ export default function BrandFormPage() {
     >
       {step === 1 && (
         <div className="space-y-6">
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            <h2 className="text-2xl md:text-3xl font-display font-bold text-chalk mb-1">
+              Tell Us About Your Brand
+            </h2>
+            <p className="text-chalk-dim text-sm">Step 1 of 4 — Brand Overview</p>
+          </motion.div>
+
           <Field
             label="Brand Name"
             hint="Your company or brand name"
@@ -247,6 +258,17 @@ export default function BrandFormPage() {
 
       {step === 2 && (
         <div className="space-y-6">
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            <h2 className="text-2xl md:text-3xl font-display font-bold text-chalk mb-1">
+              Partnership Criteria
+            </h2>
+            <p className="text-chalk-dim text-sm">Step 2 of 4 — Your Ideal Athletes</p>
+          </motion.div>
+
           <Field
             label="Target Audience"
             hint="Which demographics are you trying to reach?"
@@ -351,6 +373,17 @@ export default function BrandFormPage() {
 
       {step === 3 && (
         <div className="space-y-6">
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            <h2 className="text-2xl md:text-3xl font-display font-bold text-chalk mb-1">
+              Budget & Account
+            </h2>
+            <p className="text-chalk-dim text-sm">Step 3 of 4 — Investment & Login</p>
+          </motion.div>
+
           <Field
             label="Partnership Budget Range (optional)"
             hint="What you're willing to invest in athlete partnerships per deal"
@@ -378,11 +411,11 @@ export default function BrandFormPage() {
             </div>
           </Field>
 
-          <div className="p-4 rounded-lg bg-volt/10 border border-volt/20 flex gap-3">
-            <Info size={20} className="text-volt flex-shrink-0 mt-0.5" />
-            <div className="text-sm text-chalk-dim">
-              <p className="font-medium text-volt mb-1">Account Creation (Optional)</p>
-              <p>
+          <div className="p-4 rounded-brut bg-volt border-[3px] border-line shadow-brut flex gap-3">
+            <Info size={20} className="text-black flex-shrink-0 mt-0.5" />
+            <div className="text-sm text-chalk">
+              <p className="font-black uppercase text-black mb-1">Account Creation (Optional)</p>
+              <p className="text-chalk-dim">
                 To save your brand profile and manage partnerships, provide an email and password.
                 You can also submit without creating an account.
               </p>
@@ -419,8 +452,19 @@ export default function BrandFormPage() {
 
       {step === 4 && (
         <div className="space-y-6">
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            <h2 className="text-2xl md:text-3xl font-display font-bold text-chalk mb-1">
+              Review & Submit
+            </h2>
+            <p className="text-chalk-dim text-sm">Step 4 of 4 — Confirm Details</p>
+          </motion.div>
+
           <Card className="p-6 bg-surface-2">
-            <h3 className="text-lg font-semibold text-chalk mb-4">Review Your Brand Profile</h3>
+            <h3 className="text-lg font-semibold text-chalk mb-4">Your Brand Profile</h3>
             <div className="space-y-3 text-sm">
               <div className="flex justify-between">
                 <span className="text-chalk-dim">Brand Name</span>
@@ -463,17 +507,17 @@ export default function BrandFormPage() {
             </div>
           </Card>
 
-          <div className="p-4 rounded-lg bg-azure/10 border border-azure/20 flex gap-3">
-            <Info size={20} className="text-azure flex-shrink-0 mt-0.5" />
-            <p className="text-sm text-chalk-dim">
+          <div className="p-4 rounded-brut bg-azure border-[3px] border-line shadow-brut flex gap-3">
+            <Info size={20} className="text-white flex-shrink-0 mt-0.5" />
+            <p className="text-sm text-white">
               By submitting, you agree to the NextPlay Collective's Terms of Service and Privacy
               Policy. Your profile will be used to match you with relevant athlete partners.
             </p>
           </div>
 
           {errors.name && (
-            <div className="p-3 rounded-lg bg-blaze/10 border border-blaze/20">
-              <p className="text-sm text-blaze">{errors.name}</p>
+            <div className="p-3 rounded-brut bg-blaze border-[3px] border-line shadow-brut">
+              <p className="text-sm text-black font-bold">{errors.name}</p>
             </div>
           )}
         </div>

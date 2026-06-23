@@ -24,12 +24,12 @@ export const ThemeToggle = React.forwardRef<HTMLButtonElement, ThemeToggleProps>
         ref={ref}
         onClick={toggle}
         className={cn(
-          "inline-flex items-center justify-center p-2 rounded-lg",
-          "text-chalk-dim hover:text-chalk hover:bg-surface-2 transition focus-ring",
+          "inline-flex items-center justify-center p-2 rounded-brut border-[3px] border-line",
+          "text-chalk bg-surface shadow-brut brut-hover focus-ring",
           className
         )}
-        whileHover={{ scale: 1.08 }}
-        whileTap={{ scale: 0.95 }}
+        whileHover={{ x: -2, y: -2 }}
+        whileTap={{ x: 0, y: 0 }}
         aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
       >
         <motion.div

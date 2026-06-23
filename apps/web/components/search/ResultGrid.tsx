@@ -36,9 +36,9 @@ function ResultCard({ item }: { item: ResultItem }) {
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
-      whileHover={{ y: -4 }}
+      whileHover={{ y: -2, x: -2 }}
     >
-      <Card className="p-4 h-full hover:shadow-lg transition-shadow cursor-pointer">
+      <Card className="p-4 h-full transition-shadow cursor-pointer brut-hover">
         <div className="flex gap-4">
           {/* Avatar/Logo */}
           <div className="flex-shrink-0">
@@ -94,7 +94,7 @@ function ResultCard({ item }: { item: ResultItem }) {
                 <div className="flex gap-3 mb-3 text-xs">
                   <div>
                     <span className="text-chalk-dim">Followers: </span>
-                    <span className="font-semibold text-volt">
+                    <span className="font-semibold text-chalk">
                       {formatNumber(item.followers)}
                     </span>
                   </div>
@@ -133,7 +133,7 @@ function ResultCard({ item }: { item: ResultItem }) {
                   {item.budgetMin && item.budgetMax && (
                     <div>
                       <span className="text-chalk-dim">Budget: </span>
-                      <span className="font-semibold text-volt">
+                      <span className="font-semibold text-chalk">
                         ${Math.round((item.budgetMin + item.budgetMax) / 2000)}k
                       </span>
                     </div>

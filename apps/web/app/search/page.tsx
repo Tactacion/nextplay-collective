@@ -92,18 +92,18 @@ export default function SearchPage() {
       transition={{ duration: 0.5 }}
     >
       {/* Header */}
-      <div className="bg-gradient-to-b from-surface-2 to-ink p-6 border-b border-line">
+      <div className="bg-surface-2 p-6 border-b-[3px] border-line">
         <div className="max-w-6xl mx-auto space-y-4">
           <div>
-            <h1 className="headline text-4xl mb-2">Find Your Match</h1>
-            <p className="text-chalk-dim max-w-xl">
+            <h1 className="headline text-5xl md:text-6xl mb-2">Find Your Match</h1>
+            <p className="text-chalk-dim max-w-xl leading-relaxed">
               Search and discover athletes or brands that align with your values
               and goals.
             </p>
           </div>
 
           <SearchBar
-            placeholder="Search by name, sport, industry, location..."
+            placeholder="Search athletes or brands by name, sport, value, location..."
             onSearch={handleQueryChange}
             debounceMs={300}
             initialValue={query}

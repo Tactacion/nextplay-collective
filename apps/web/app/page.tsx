@@ -9,6 +9,7 @@ import { StatBand } from "@/components/home/StatBand";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { FeaturedMatches } from "@/components/home/FeaturedMatches";
 import { ValueProps } from "@/components/home/ValueProps";
+import { Button } from "@/components/ui/Button";
 
 export default function HomePage() {
   return (
@@ -20,9 +21,9 @@ export default function HomePage() {
       <FeaturedMatches />
 
       {/* CTA Section before footer */}
-      <section className="py-16 md:py-24 px-4 sm:px-6 md:px-8 bg-gradient-to-b from-ink to-surface border-t border-line">
+      <section className="py-16 md:py-24 px-4 sm:px-6 md:px-8 bg-ink border-t border-[3px] border-line">
         <div className="max-w-3xl mx-auto text-center">
-          <h2 className="font-display text-4xl md:text-5xl font-bold uppercase mb-4 tracking-headline">
+          <h2 className="font-display text-4xl md:text-5xl font-bold uppercase mb-4 tracking-headline text-chalk">
             Ready to Find Your Match?
           </h2>
           <p className="text-chalk-dim text-lg mb-8 leading-relaxed">
@@ -30,18 +31,22 @@ export default function HomePage() {
             let's connect you with opportunities that matter.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="/join/athlete"
-              className="px-8 py-3 rounded-lg bg-blaze text-white font-semibold hover:shadow-glow transition-all inline-block text-center"
+            <Button
+              variant="primary"
+              size="lg"
+              asChild
+              className="px-8 md:px-10"
             >
-              I'm an Athlete
-            </a>
-            <a
-              href="/join/brand"
-              className="px-8 py-3 rounded-lg border-2 border-blaze text-blaze font-semibold hover:bg-blaze/10 transition-all inline-block text-center"
+              <a href="/join/athlete">I'm an Athlete</a>
+            </Button>
+            <Button
+              variant="outline"
+              size="lg"
+              asChild
+              className="px-8 md:px-10"
             >
-              I'm a Brand
-            </a>
+              <a href="/join/brand">I'm a Brand</a>
+            </Button>
           </div>
         </div>
       </section>

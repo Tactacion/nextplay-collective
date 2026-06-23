@@ -69,10 +69,8 @@ export const ValueProps: React.FC = () => {
           transition={{ duration: 0.6 }}
           className="mb-12 md:mb-16 text-center"
         >
-          <p className="text-volt text-sm md:text-base font-semibold uppercase tracking-kicker mb-3">
-            Why NextPlay Collective
-          </p>
-          <h2 className="font-display text-4xl md:text-5xl font-bold uppercase mb-4 tracking-headline">
+          <span className="kicker mb-3">Why NextPlay Collective</span>
+          <h2 className="font-display text-4xl md:text-5xl font-bold uppercase mb-4 tracking-headline text-chalk">
             Built on Trust
           </h2>
           <p className="text-chalk-dim text-lg max-w-2xl mx-auto">
@@ -92,15 +90,13 @@ export const ValueProps: React.FC = () => {
             <motion.div
               key={idx}
               variants={itemVariants}
-              whileHover={{ y: -4 }}
-              transition={{ duration: 0.3 }}
-              className="group relative p-6 rounded-xl border border-line bg-surface hover:bg-surface-2 transition-colors"
+              className="group relative p-6 panel brut-hover flex flex-col"
             >
               {/* Icon background */}
-              <div className="absolute -top-6 left-6 w-16 h-16 rounded-xl bg-blaze/10 group-hover:bg-blaze/20 transition-colors flex items-center justify-center">
+              <div className="absolute -top-6 left-6 w-16 h-16 rounded-brut bg-volt border-[3px] border-line flex items-center justify-center shadow-brut">
                 <motion.div
-                  className="text-blaze"
-                  whileHover={{ scale: 1.1, rotate: 8 }}
+                  className="text-black"
+                  whileHover={{ scale: 1.1 }}
                   transition={{ duration: 0.3 }}
                 >
                   {prop.icon}
@@ -108,7 +104,7 @@ export const ValueProps: React.FC = () => {
               </div>
 
               {/* Content */}
-              <div className="pt-8">
+              <div className="pt-8 flex-grow">
                 <h3 className="font-display text-xl font-bold uppercase mb-3 text-chalk tracking-headline">
                   {prop.title}
                 </h3>
@@ -116,14 +112,6 @@ export const ValueProps: React.FC = () => {
                   {prop.description}
                 </p>
               </div>
-
-              {/* Accent border on hover */}
-              <motion.div
-                className="absolute inset-0 rounded-xl border-2 border-blaze pointer-events-none"
-                initial={{ opacity: 0 }}
-                whileHover={{ opacity: 0.5 }}
-                transition={{ duration: 0.3 }}
-              />
             </motion.div>
           ))}
         </motion.div>

@@ -224,7 +224,7 @@ export const SportIcon = React.forwardRef<SVGSVGElement, SportIconProps>(
         <motion.g
           variants={{
             rest: { scale: 1, rotate: 0 },
-            hover: { scale: 1.15, rotate: 8 }
+            hover: { scale: 1.12, rotate: 0 }
           }}
           transition={{ duration: 0.3, type: "spring", stiffness: 400 }}
           origin="center"

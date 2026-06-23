@@ -14,12 +14,12 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className={cn("bg-surface border-t border-line mt-16 py-12")}>
+    <footer className={cn("bg-surface border-t-[3px] border-line mt-16 py-12 shadow-brut-lg")}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           {/* Brand info */}
           <div>
-            <h3 className="text-sm font-semibold text-chalk mb-4">NextPlay</h3>
+            <h3 className="text-sm font-black uppercase text-chalk mb-4">NextPlay</h3>
             <p className="text-sm text-chalk-dim leading-relaxed">
               Where authentic partnerships connect athletes with brands they believe in.
             </p>
@@ -27,23 +27,23 @@ export function Footer() {
 
           {/* Navigation */}
           <div>
-            <h4 className="text-sm font-semibold text-chalk mb-4">Company</h4>
+            <h4 className="text-sm font-black uppercase text-chalk mb-4">Company</h4>
             <nav className="flex flex-col gap-2">
               <Link
                 href="/"
-                className="text-sm text-chalk-dim hover:text-chalk transition"
+                className="text-sm text-chalk-dim hover:text-chalk hover:border-b-[3px] border-blaze transition pb-0.5"
               >
                 Home
               </Link>
               <Link
                 href="/about"
-                className="text-sm text-chalk-dim hover:text-chalk transition"
+                className="text-sm text-chalk-dim hover:text-chalk hover:border-b-[3px] border-blaze transition pb-0.5"
               >
                 About
               </Link>
               <Link
                 href="/search"
-                className="text-sm text-chalk-dim hover:text-chalk transition"
+                className="text-sm text-chalk-dim hover:text-chalk hover:border-b-[3px] border-blaze transition pb-0.5"
               >
                 Discover
               </Link>
@@ -52,17 +52,17 @@ export function Footer() {
 
           {/* For Athletes */}
           <div>
-            <h4 className="text-sm font-semibold text-chalk mb-4">For Athletes</h4>
+            <h4 className="text-sm font-black uppercase text-chalk mb-4">For Athletes</h4>
             <nav className="flex flex-col gap-2">
               <Link
                 href="/join/athlete"
-                className="text-sm text-chalk-dim hover:text-chalk transition"
+                className="text-sm text-chalk-dim hover:text-chalk hover:border-b-[3px] border-blaze transition pb-0.5"
               >
                 Join
               </Link>
               <a
                 href="#dashboard"
-                className="text-sm text-chalk-dim hover:text-chalk transition"
+                className="text-sm text-chalk-dim hover:text-chalk hover:border-b-[3px] border-blaze transition pb-0.5"
               >
                 Dashboard
               </a>
@@ -71,17 +71,17 @@ export function Footer() {
 
           {/* For Brands */}
           <div>
-            <h4 className="text-sm font-semibold text-chalk mb-4">For Brands</h4>
+            <h4 className="text-sm font-black uppercase text-chalk mb-4">For Brands</h4>
             <nav className="flex flex-col gap-2">
               <Link
                 href="/join/brand"
-                className="text-sm text-chalk-dim hover:text-chalk transition"
+                className="text-sm text-chalk-dim hover:text-chalk hover:border-b-[3px] border-blaze transition pb-0.5"
               >
                 Start Scouting
               </Link>
               <a
                 href="#campaigns"
-                className="text-sm text-chalk-dim hover:text-chalk transition"
+                className="text-sm text-chalk-dim hover:text-chalk hover:border-b-[3px] border-blaze transition pb-0.5"
               >
                 Campaigns
               </a>
@@ -105,18 +105,18 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-chalk-dim">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-chalk-dim">
           <p>
             © {currentYear} NextPlay Collective. All rights reserved.
           </p>
           <div className="flex gap-6">
-            <a href="#privacy" className="hover:text-chalk transition">
+            <a href="#privacy" className="hover:text-chalk hover:border-b-[3px] border-blaze transition pb-0.5">
               Privacy Policy
             </a>
-            <a href="#terms" className="hover:text-chalk transition">
+            <a href="#terms" className="hover:text-chalk hover:border-b-[3px] border-blaze transition pb-0.5">
               Terms of Service
             </a>
-            <a href="#contact" className="hover:text-chalk transition">
+            <a href="#contact" className="hover:text-chalk hover:border-b-[3px] border-blaze transition pb-0.5">
               Contact
             </a>
           </div>

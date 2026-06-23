@@ -27,17 +27,20 @@ router.get(
     const athletes = [];
     const brands = [];
 
+    const query = typeof q === 'string' ? q.trim().toLowerCase() : '';
+    // Case-insensitive substring match across a profile's text + tag fields.
+    const matchesQuery = (fields: (string | null | undefined)[], tags: string[][]): boolean => {
+      if (!query) return true;
+      const haystack = [
+        ...fields.filter(Boolean).map((s) => (s as string).toLowerCase()),
+        ...tags.flat().map((s) => s.toLowerCase()),
+      ];
+      return haystack.some((h) => h.includes(query));
+    };
+
     // Build athlete search criteria
     if (type === 'athlete' || type === 'all') {
       const athleteWhere: Record<string, any> = {};
-
-      if (q) {
-        athleteWhere.OR = [
-          { name: { contains: q as string, mode: 'insensitive' } },
-          { bio: { contains: q as string, mode: 'insensitive' } },
-          { school: { contains: q as string, mode: 'insensitive' } },
-        ];
-      }
 
       if (sport) {
         athleteWhere.sports = { hasSome: [sport as string] };
@@ -64,10 +67,17 @@ router.get(
         athleteWhere.values = { hasSome: valuesArray };
       }
 
-      const foundAthletes = await prisma.athleteProfile.findMany({
-        where: athleteWhere,
-        take: 50,
-      });
+      const foundAthletes = (
+        await prisma.athleteProfile.findMany({
+          where: athleteWhere,
+          take: 100,
+        })
+      ).filter((a) =>
+        matchesQuery(
+          [a.name, a.bio, a.school],
+          [a.sports, a.values, a.targetAudience, a.geographicFocus]
+        )
+      );
 
       // Strip sensitive demographics
       athletes.push(
@@ -84,14 +94,6 @@ router.get(
     // Build brand search criteria
     if (type === 'brand' || type === 'all') {
       const brandWhere: Record<string, any> = {};
-
-      if (q) {
-        brandWhere.OR = [
-          { name: { contains: q as string, mode: 'insensitive' } },
-          { description: { contains: q as string, mode: 'insensitive' } },
-          { industry: { contains: q as string, mode: 'insensitive' } },
-        ];
-      }
 
       if (geo) {
         brandWhere.geographicFocus = { hasSome: [geo as string] };
@@ -110,10 +112,17 @@ router.get(
         brandWhere.values = { hasSome: valuesArray };
       }
 
-      const foundBrands = await prisma.brandProfile.findMany({
-        where: brandWhere,
-        take: 50,
-      });
+      const foundBrands = (
+        await prisma.brandProfile.findMany({
+          where: brandWhere,
+          take: 100,
+        })
+      ).filter((b) =>
+        matchesQuery(
+          [b.name, b.description, b.industry, b.interestFreeText],
+          [b.interestAreas, b.values, b.targetAudience, b.geographicFocus]
+        )
+      );
 
       brands.push(...foundBrands);
     }

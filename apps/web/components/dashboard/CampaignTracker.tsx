@@ -64,7 +64,7 @@ function CampaignCard({ campaign }: { campaign: Campaign }) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
     >
-      <Card className="p-4 hover:shadow-lg transition-shadow">
+      <Card className="p-4 transition-shadow brut-hover">
         <div className="flex items-start justify-between mb-3">
           <h4 className="font-semibold text-chalk flex-1 pr-2">{campaign.name}</h4>
           <Tag
@@ -83,7 +83,7 @@ function CampaignCard({ campaign }: { campaign: Campaign }) {
           {campaign.budget && (
             <div className="flex justify-between">
               <span className="text-chalk-dim">Budget</span>
-              <span className="font-semibold text-volt">
+              <span className="font-semibold text-chalk">
                 {formatCurrency(campaign.budget)}
               </span>
             </div>

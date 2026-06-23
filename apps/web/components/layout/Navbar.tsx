@@ -31,8 +31,8 @@ export function Navbar() {
       {/* Main navbar */}
       <motion.nav
         className={cn(
-          "sticky top-0 z-40 w-full backdrop-blur-md",
-          "border-b border-line bg-ink/80"
+          "sticky top-0 z-40 w-full",
+          "border-b-[3px] border-line bg-ink"
         )}
         initial={{ y: -80 }}
         animate={{ y: 0 }}
@@ -52,8 +52,8 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    "px-4 py-2 text-sm font-semibold rounded-lg",
-                    "text-chalk hover:text-blaze hover:bg-surface-2 transition"
+                    "px-5 py-2.5 text-sm font-bold uppercase rounded-brut",
+                    "text-chalk border-b-[3px] border-transparent hover:border-blaze hover:text-blaze transition"
                   )}
                 >
                   {link.label}
@@ -75,7 +75,7 @@ export function Navbar() {
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 className={cn(
-                  "md:hidden p-2 rounded-lg text-chalk-dim hover:text-chalk transition focus-ring"
+                  "md:hidden p-3 rounded-brut border-[3px] border-line text-chalk bg-surface shadow-brut transition focus:outline-none"
                 )}
               >
                 {isMobileMenuOpen ? (
@@ -99,7 +99,7 @@ export function Navbar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsMobileMenuOpen(false)}
-              className="fixed inset-0 z-30 bg-ink/50 backdrop-blur-sm md:hidden"
+              className="fixed inset-0 z-30 bg-line/70 md:hidden"
             />
 
             {/* Drawer */}
@@ -109,8 +109,8 @@ export function Navbar() {
               exit={{ x: "-100%" }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
               className={cn(
-                "fixed left-0 top-16 bottom-0 w-64 z-40 bg-surface border-r border-line md:hidden",
-                "flex flex-col"
+                "fixed left-0 top-16 bottom-0 w-64 z-40 bg-surface border-r-[3px] border-line md:hidden",
+                "flex flex-col shadow-brut-lg"
               )}
             >
               <nav className="flex flex-col gap-1 p-4">
@@ -120,8 +120,8 @@ export function Navbar() {
                     href={link.href}
                     onClick={() => setIsMobileMenuOpen(false)}
                     className={cn(
-                      "px-4 py-3 text-base font-semibold rounded-lg",
-                      "text-chalk hover:text-blaze hover:bg-surface-2 transition"
+                      "px-4 py-3 text-base font-bold uppercase rounded-brut border-b-[3px] border-transparent",
+                      "text-chalk hover:border-blaze hover:text-blaze transition"
                     )}
                   >
                     {link.label}

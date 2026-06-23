@@ -47,13 +47,7 @@ export const StatBand: React.FC = () => {
   }, []);
 
   return (
-    <section className="relative w-full py-12 md:py-16 bg-surface border-y border-line overflow-hidden">
-      {/* Gradient accent */}
-      <motion.div
-        className="absolute inset-0 bg-gradient-to-r from-blaze/5 via-volt/5 to-azure/5"
-        animate={{ opacity: [0.5, 1, 0.5] }}
-        transition={{ duration: 6, repeat: Infinity }}
-      />
+    <section className="relative w-full py-12 md:py-16 bg-surface border-y border-[3px] border-line overflow-hidden">{/* No gradient accent, flat surface */}
 
       <div className="relative z-10">
         {/* Desktop: Grid layout */}
@@ -65,9 +59,9 @@ export const StatBand: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: idx * 0.1 }}
               viewport={{ once: true }}
-              className="text-center py-4 px-3"
+              className="panel py-6 px-4 text-center"
             >
-              <div className="text-3xl md:text-4xl font-display font-bold text-volt mb-2">
+              <div className="font-display font-bold text-chalk mb-2" style={{ fontSize: "clamp(1.875rem, 5vw, 3.75rem)" }}>
                 {idx === 2 ? `${Math.round(stat.value)}%` : formatNumber(Math.round(stat.value))}
               </div>
               <div className="text-chalk-dim text-sm md:text-base">{stat.label}</div>
@@ -78,18 +72,18 @@ export const StatBand: React.FC = () => {
         {/* Mobile: Marquee scroll */}
         <div className="sm:hidden overflow-hidden">
           <motion.div
-            className="flex gap-8 whitespace-nowrap px-4"
+            className="flex gap-12 whitespace-nowrap px-4"
             animate={{ x: "-100%" }}
-            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+            transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
           >
             {[...stats, ...stats].map((stat, idx) => (
               <div key={idx} className="flex-shrink-0 py-4">
-                <div className="text-2xl font-display font-bold text-volt">
+                <div className="font-display font-bold text-chalk" style={{ fontSize: "clamp(1.5rem, 4vw, 2.5rem)" }}>
                   {idx < stats.length && idx === 2
                     ? `${Math.round(displayStats[idx].value)}%`
                     : formatNumber(Math.round(displayStats[idx % stats.length].value))}
                 </div>
-                <div className="text-chalk-dim text-sm mt-1">{stat.label}</div>
+                <div className="text-chalk-dim text-base mt-1">{stat.label}</div>
               </div>
             ))}
           </motion.div>

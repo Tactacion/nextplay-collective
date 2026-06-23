@@ -98,7 +98,7 @@ export const FilterRail = React.forwardRef<HTMLDivElement, FilterRailProps>(
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.3 }}
       >
-        <div className="bg-surface-2 border border-line rounded-xl p-4">
+        <div className="bg-surface border-[3px] border-line rounded-brut p-4 shadow-brut">
           {/* Type Filter */}
           <FilterSection label="Type">
             <div className="flex flex-wrap gap-2">
@@ -233,7 +233,7 @@ export const FilterRail = React.forwardRef<HTMLDivElement, FilterRailProps>(
                   values: undefined
                 })
               }
-              className="w-full mt-4 px-3 py-2 text-sm font-semibold text-chalk-dim hover:text-chalk bg-surface rounded-lg border border-line transition"
+              className="w-full mt-4 px-3 py-2 text-sm font-semibold text-chalk bg-surface-2 rounded-brut border-[2px] border-line transition"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
             >

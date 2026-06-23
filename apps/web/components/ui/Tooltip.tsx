@@ -6,7 +6,7 @@
  * Used for field hints and "why this matched" explanations
  */
 
-import React, { useState } from "react";
+import React, { useState, useId } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { HelpCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -24,8 +24,9 @@ export const Tooltip = React.forwardRef<HTMLDivElement, TooltipProps>(
     { content, children, side = "top", className, triggerClassName },
     ref
   ) => {
+    const generatedId = useId();
     const [isOpen, setIsOpen] = useState(false);
-    const tooltipId = `tooltip-${Math.random().toString(36).substr(2, 9)}`;
+    const tooltipId = `tooltip-${generatedId}`;
 
     const sideClasses = {
       top: "bottom-full mb-2 left-1/2 -translate-x-1/2",
@@ -57,7 +58,7 @@ export const Tooltip = React.forwardRef<HTMLDivElement, TooltipProps>(
             <motion.div
               id={tooltipId}
               className={cn(
-                "absolute z-50 px-3 py-2 rounded-lg bg-surface-2 border border-line shadow-lg",
+                "absolute z-50 px-3 py-2 rounded-brut bg-surface border-[3px] border-line shadow-brut",
                 "text-xs text-chalk max-w-xs whitespace-normal",
                 sideClasses[side]
               )}

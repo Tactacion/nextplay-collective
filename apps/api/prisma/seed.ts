@@ -46,8 +46,7 @@ async function main() {
 
   // Create athletes
   console.log('  Creating athlete profiles...');
-  const athletes = await prisma.athleteProfile.createMany({
-    data: [
+  const athleteData = [
       {
         userId: athleteUser.id,
         name: 'Alex Thompson',
@@ -296,15 +295,15 @@ async function main() {
         budgetMax: 15000,
         demographicsConsent: false,
       },
-    ],
-  });
+    ];
+  const athletes: any[] = [];
+  for (const d of athleteData) athletes.push(await prisma.athleteProfile.create({ data: d as any }));
 
   console.log(`  ✓ Created ${athletes.length} athletes`);
 
   // Create brands
   console.log('  Creating brand profiles...');
-  const brands = await prisma.brandProfile.createMany({
-    data: [
+  const brandData = [
       {
         userId: brandUser.id,
         name: 'FitPulse Nutrition',
@@ -441,8 +440,9 @@ async function main() {
         budgetMin: 2500,
         budgetMax: 45000,
       },
-    ],
-  });
+    ];
+  const brands: any[] = [];
+  for (const d of brandData) brands.push(await prisma.brandProfile.create({ data: d as any }));
 
   console.log(`  ✓ Created ${brands.length} brands`);
 

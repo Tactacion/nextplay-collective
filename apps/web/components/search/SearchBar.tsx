@@ -49,17 +49,15 @@ export const SearchBar = React.forwardRef<HTMLInputElement, SearchBarProps>(
       <div className={cn("relative", className)}>
         <motion.div
           className={cn(
-            "relative flex items-center gap-3 px-4 py-3 rounded-lg border transition",
-            "bg-surface-2 border-line",
-            isFocused ? "border-blaze ring-2 ring-blaze/40" : ""
+            "relative flex items-center gap-3 px-4 py-3 rounded-brut border-[3px] transition",
+            "bg-surface border-line",
+            isFocused ? "shadow-brut" : ""
           )}
           animate={{
-            boxShadow: isFocused
-              ? "0 0 0 3px rgb(var(--c-blaze) / 0.1)"
-              : "none"
+            boxShadow: isFocused ? "4px 4px 0 0 rgb(var(--c-line))" : "2px 2px 0 0 rgb(var(--c-line))"
           }}
         >
-          <Search size={18} className="text-chalk-dim flex-shrink-0" />
+          <Search size={20} className="text-chalk-dim flex-shrink-0" />
 
           <input
             ref={ref}
@@ -69,7 +67,7 @@ export const SearchBar = React.forwardRef<HTMLInputElement, SearchBarProps>(
             onFocus={() => setIsFocused(true)}
             onBlur={() => setIsFocused(false)}
             placeholder={placeholder}
-            className="flex-1 bg-transparent text-chalk placeholder:text-chalk-dim outline-none"
+            className="flex-1 bg-transparent text-base text-chalk placeholder:text-chalk-dim outline-none"
           />
 
           {value && (

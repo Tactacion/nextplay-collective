@@ -155,7 +155,14 @@ type BrandForm = {
 
 Validate with `zod` on the backend; show inline validation + tooltips + progressive disclosure on the frontend.
 
-## 6. Design system — "Jersey" theme (Tailwind tokens are LOCKED)
+## 6. Design system — NEO-BRUTALIST "Jersey" theme (Tailwind tokens are LOCKED)
+
+**Aesthetic = neo-brutalism** (think neobrutalism.dev / the brutalist shadcn variant). NON-NEGOTIABLE:
+- **NO gradients anywhere.** Flat, solid color fills only. No glows, no soft blurred shadows, no glassmorphism.
+- **Thick borders**: `border-[3px] border-line` (or `border-2`) on every card, button, input, chip.
+- **HARD offset shadows** (no blur): use `shadow-brut` / `shadow-brut-lg` / `shadow-brut-sm` tokens (e.g. `4px 4px 0 0` in the line color). Hover = lift + bigger shadow; active = sink (use the `.brut-hover` utility).
+- **Square corners** (`rounded-brut` ≈ 3px). Heavy display type, big and uppercase. Bold flat color blocks (blaze/volt/azure/gold) used as backgrounds with high-contrast text (black text on volt/blaze/gold; cream/white on azure).
+- Allowed texture: `bg-stripes` hazard stripes and `bg-grid-faint` structural grid (lines, not color gradients). Slight element rotations & "sticker" labels are encouraged. Default theme is **LIGHT (paper)**; `.dark` flips to dark paper. Keep the dark-mode toggle.
 
 `apps/web/tailwind.config.ts` and `apps/web/app/globals.css` are provided by the foundation.
 Use ONLY these semantic Tailwind color tokens (CSS-variable backed, dark-mode aware):

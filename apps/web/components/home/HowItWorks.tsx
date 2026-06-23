@@ -75,10 +75,8 @@ export const HowItWorks: React.FC = () => {
           transition={{ duration: 0.6 }}
           className="mb-12 md:mb-16 text-center"
         >
-          <p className="text-volt text-sm md:text-base font-semibold uppercase tracking-kicker mb-3">
-            Simple Process
-          </p>
-          <h2 className="font-display text-4xl md:text-5xl font-bold uppercase mb-4 tracking-headline">
+          <span className="kicker mb-3">Simple Process</span>
+          <h2 className="font-display text-4xl md:text-5xl font-bold uppercase mb-4 tracking-headline text-chalk">
             How It Works
           </h2>
           <p className="text-chalk-dim text-lg max-w-2xl mx-auto">
@@ -101,16 +99,16 @@ export const HowItWorks: React.FC = () => {
               className="relative"
             >
               {/* Card */}
-              <div className="group relative p-6 md:p-5 rounded-xl border border-line bg-surface hover:bg-surface-2 transition-colors h-full flex flex-col">
+              <div className="group relative p-6 md:p-5 panel h-full flex flex-col brut-hover">
                 {/* Step number badge */}
-                <div className="absolute -top-3 -left-3 w-10 h-10 rounded-full bg-blaze text-white flex items-center justify-center font-display font-bold text-lg">
+                <div className="absolute -top-4 -left-4 w-12 h-12 rounded-brut bg-blaze border-[3px] border-line text-white flex items-center justify-center font-display font-bold text-lg shadow-brut">
                   {step.number}
                 </div>
 
                 {/* Sport icon */}
                 <div className="mb-6 mt-2 inline-block">
-                  <div className="p-3 rounded-lg bg-blaze/10 group-hover:bg-blaze/20 transition-colors">
-                    <SportIcon sport={step.sport} size={28} className="text-blaze" />
+                  <div className="p-3 rounded-brut bg-volt border-2 border-line">
+                    <SportIcon sport={step.sport} size={28} className="text-black" />
                   </div>
                 </div>
 

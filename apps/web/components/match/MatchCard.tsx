@@ -7,7 +7,7 @@
  * Accessible (aria-pressed, keyboard Enter/Space), respects prefers-reduced-motion
  */
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Tag } from "@/components/ui/Tag";
@@ -47,16 +47,17 @@ function ScoreGauge({ score }: { score: number }) {
   const circumference = 2 * Math.PI * 45; // r=45
   const strokeDashoffset = circumference * (1 - percentage);
 
-  // Color gradient: blaze (low) -> volt (high)
+  // Color gradient: chalk-dim (low) -> blaze (high)
+  // Using readable colors on light surfaces: blaze, azure work; volt/gold do not
   const getGaugeColor = (s: number) => {
-    if (s >= 80) return "text-volt";
+    if (s >= 80) return "text-blaze";
     if (s >= 60) return "text-azure";
     if (s >= 40) return "text-blaze";
     return "text-chalk-dim";
   };
 
   return (
-    <div className="relative inline-flex items-center justify-center w-32 h-32">
+    <div className="relative inline-flex items-center justify-center" style={{ width: "clamp(1.5rem, 8vw, 2rem)", height: "clamp(1.5rem, 8vw, 2rem)" }}>
       <svg viewBox="0 0 100 100" className="w-full h-full -rotate-90">
         {/* Background circle */}
         <circle
@@ -84,7 +85,8 @@ function ScoreGauge({ score }: { score: number }) {
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <motion.div
-          className="text-3xl font-bold text-chalk"
+          className="font-bold text-chalk"
+          style={{ fontSize: "clamp(1rem, 3vw, 1.875rem)" }}
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ delay: 0.4, duration: 0.6 }}
@@ -114,14 +116,14 @@ function BreakdownBar({
   };
 
   return (
-    <div className="flex items-center gap-2">
-      <div className="text-xs font-medium text-chalk-dim w-16 flex-shrink-0">
+    <div className="flex items-center gap-3">
+      <div className="text-sm font-medium text-chalk-dim w-20 flex-shrink-0">
         {label}
       </div>
       <div className="flex-1 relative">
-        <div className="w-full h-2 bg-surface-2 rounded-full overflow-hidden">
+        <div className="w-full h-3 bg-surface-2 border border-line rounded-brut overflow-hidden">
           <motion.div
-            className={cn("h-full rounded-full", getBarColor(value))}
+            className={cn("h-full", getBarColor(value))}
             initial={{ width: 0 }}
             animate={{ width: `${value}%` }}
             transition={{ duration: 0.6, ease: "easeOut" }}
@@ -132,7 +134,7 @@ function BreakdownBar({
         content={tooltip}
         side="right"
         className="flex-shrink-0"
-        triggerClassName="text-xs"
+        triggerClassName="text-sm"
       />
     </div>
   );
@@ -141,6 +143,7 @@ function BreakdownBar({
 export const MatchCard = React.forwardRef<HTMLDivElement, MatchCardProps>(
   ({ match, className }, ref) => {
     const [isFlipped, setIsFlipped] = useState(false);
+    const [showFlipHint, setShowFlipHint] = useState(true);
     const isAthlete = !!match.athlete;
     const profile = match.athlete || match.brand;
 
@@ -151,6 +154,13 @@ export const MatchCard = React.forwardRef<HTMLDivElement, MatchCardProps>(
       }
     };
 
+    // Hide flip hint after first flip
+    useEffect(() => {
+      if (isFlipped) {
+        setShowFlipHint(false);
+      }
+    }, [isFlipped]);
+
     if (!profile) return null;
 
     const topSports = isAthlete ? match.athlete?.sports.slice(0, 2) : undefined;
@@ -159,9 +169,11 @@ export const MatchCard = React.forwardRef<HTMLDivElement, MatchCardProps>(
       <div
         ref={ref}
         className={cn(
-          "flip-perspective h-80 cursor-pointer",
+          "flip-perspective cursor-pointer",
+          "h-96 sm:h-80",
           className
         )}
+        style={{ minHeight: "clamp(20rem, 95vw, 24rem)" }}
         onClick={() => setIsFlipped(!isFlipped)}
         onKeyDown={handleKeyDown}
         role="button"
@@ -182,8 +194,8 @@ export const MatchCard = React.forwardRef<HTMLDivElement, MatchCardProps>(
           {/* FRONT: Photo/Logo + Stats */}
           <div
             className={cn(
-              "flip-face w-full h-full rounded-2xl border border-line bg-gradient-to-b from-surface-2 to-surface p-6 flex flex-col justify-between",
-              "shadow-lg"
+              "flip-face w-full h-full rounded-brut border-[3px] border-line bg-surface p-6 flex flex-col justify-between",
+              "shadow-brut"
             )}
             style={{ backfaceVisibility: "hidden" }}
           >
@@ -211,7 +223,7 @@ export const MatchCard = React.forwardRef<HTMLDivElement, MatchCardProps>(
             </div>
 
             {/* Name */}
-            <h3 className="text-xl font-bold text-center text-chalk mb-2 truncate">
+            <h3 className="text-lg sm:text-xl font-bold text-center text-chalk mb-2 truncate">
               {profile.name}
             </h3>
 
@@ -219,24 +231,24 @@ export const MatchCard = React.forwardRef<HTMLDivElement, MatchCardProps>(
             <div className="grid grid-cols-2 gap-3 mb-4">
               {isAthlete && match.athlete ? (
                 <>
-                  <div className="bg-surface rounded-lg p-2 text-center">
-                    <div className="text-xs text-chalk-dim">Followers</div>
-                    <div className="text-sm font-semibold text-volt">
+                  <div className="bg-volt border-[2px] border-line rounded-brut p-2 text-center">
+                    <div className="text-xs text-black font-semibold">Followers</div>
+                    <div className="text-base sm:text-lg font-black text-black">
                       {formatNumber(match.athlete.followers)}
                     </div>
                   </div>
-                  <div className="bg-surface rounded-lg p-2 text-center">
-                    <div className="text-xs text-chalk-dim">Engagement</div>
-                    <div className="text-sm font-semibold text-blaze">
+                  <div className="bg-blaze border-[2px] border-line rounded-brut p-2 text-center">
+                    <div className="text-xs text-black font-semibold">Engagement</div>
+                    <div className="text-base sm:text-lg font-black text-black">
                       {match.athlete.engagementRate.toFixed(1)}%
                     </div>
                   </div>
                 </>
               ) : !isAthlete && match.brand ? (
                 <>
-                  <div className="bg-surface rounded-lg p-2 text-center">
-                    <div className="text-xs text-chalk-dim">Budget</div>
-                    <div className="text-sm font-semibold text-volt">
+                  <div className="bg-volt border-[2px] border-line rounded-brut p-2 text-center">
+                    <div className="text-xs text-black font-semibold">Budget</div>
+                    <div className="text-base sm:text-lg font-black text-black">
                       {match.brand.budgetMin && match.brand.budgetMax
                         ? `$${formatNumber(
                             (match.brand.budgetMin +
@@ -246,9 +258,9 @@ export const MatchCard = React.forwardRef<HTMLDivElement, MatchCardProps>(
                         : "TBD"}
                     </div>
                   </div>
-                  <div className="bg-surface rounded-lg p-2 text-center">
-                    <div className="text-xs text-chalk-dim">Industry</div>
-                    <div className="text-sm font-semibold text-azure truncate">
+                  <div className="bg-azure border-[2px] border-line rounded-brut p-2 text-center">
+                    <div className="text-xs text-white font-semibold">Industry</div>
+                    <div className="text-base sm:text-lg font-black text-white truncate">
                       {match.brand.industry || "—"}
                     </div>
                   </div>
@@ -286,16 +298,23 @@ export const MatchCard = React.forwardRef<HTMLDivElement, MatchCardProps>(
               <ScoreGauge score={match.score} />
             </div>
 
-            <div className="text-center text-xs text-chalk-dim mt-2">
-              Click to see why
-            </div>
+            {showFlipHint && (
+              <motion.div
+                className="text-center text-xs text-chalk-dim mt-2"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 1.5, duration: 0.6 }}
+              >
+                Click to see why
+              </motion.div>
+            )}
           </div>
 
           {/* BACK: Explanation + Breakdown */}
           <div
             className={cn(
-              "flip-back flip-face w-full h-full rounded-2xl border border-line bg-gradient-to-b from-surface-2 to-surface p-6 flex flex-col justify-between",
-              "shadow-lg"
+              "flip-back flip-face w-full h-full rounded-brut border-[3px] border-line bg-surface p-6 flex flex-col justify-between",
+              "shadow-brut"
             )}
             style={{
               backfaceVisibility: "hidden",

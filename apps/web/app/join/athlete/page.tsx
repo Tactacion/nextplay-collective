@@ -193,6 +193,17 @@ export default function AthleteFormPage() {
     >
       {step === 1 && (
         <div className="space-y-6">
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            <h2 className="text-2xl md:text-3xl font-display font-bold text-chalk mb-1">
+              Tell Us About You
+            </h2>
+            <p className="text-chalk-dim text-sm">Step 1 of 5 — Profile Basics</p>
+          </motion.div>
+
           <Field
             label="Name"
             hint="Your full name as it should appear on your profile"
@@ -272,6 +283,17 @@ export default function AthleteFormPage() {
 
       {step === 2 && (
         <div className="space-y-6">
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            <h2 className="text-2xl md:text-3xl font-display font-bold text-chalk mb-1">
+              Reach & Engagement
+            </h2>
+            <p className="text-chalk-dim text-sm">Step 2 of 5 — Your Social Impact</p>
+          </motion.div>
+
           <Field
             label="Followers"
             hint="Total follower count across your social media"
@@ -320,7 +342,7 @@ export default function AthleteFormPage() {
                 max="100"
                 value={form.audienceFit}
                 onChange={(e) => updateForm({ audienceFit: parseInt(e.target.value) })}
-                className="w-full h-2 bg-surface-2 rounded-lg appearance-none cursor-pointer accent-blaze"
+                className="w-full h-2 bg-surface-2 rounded-brut appearance-none cursor-pointer accent-blaze border-2 border-line"
               />
               <div className="flex justify-between text-xs text-chalk-dim">
                 <span>Poor (0)</span>
@@ -379,6 +401,17 @@ export default function AthleteFormPage() {
 
       {step === 3 && (
         <div className="space-y-6">
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            <h2 className="text-2xl md:text-3xl font-display font-bold text-chalk mb-1">
+              Partnership Preferences
+            </h2>
+            <p className="text-chalk-dim text-sm">Step 3 of 5 — Your Ideal Partners</p>
+          </motion.div>
+
           <Field
             label="Target Audience"
             hint="Who do you primarily reach and engage?"
@@ -460,11 +493,22 @@ export default function AthleteFormPage() {
 
       {step === 4 && (
         <div className="space-y-6">
-          <div className="p-4 rounded-lg bg-volt/10 border border-volt/20 flex gap-3">
-            <Info size={20} className="text-volt flex-shrink-0 mt-0.5" />
-            <div className="text-sm text-chalk-dim">
-              <p className="font-medium text-volt mb-1">Account Creation (Optional)</p>
-              <p>
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            <h2 className="text-2xl md:text-3xl font-display font-bold text-chalk mb-1">
+              Secure Your Account
+            </h2>
+            <p className="text-chalk-dim text-sm">Step 4 of 5 — Login & Profile</p>
+          </motion.div>
+
+          <div className="p-4 rounded-brut bg-volt border-[3px] border-line shadow-brut flex gap-3">
+            <Info size={20} className="text-black flex-shrink-0 mt-0.5" />
+            <div className="text-sm text-chalk">
+              <p className="font-black uppercase text-black mb-1">Account Creation (Optional)</p>
+              <p className="text-chalk-dim">
                 To save your profile and receive match notifications, provide an email and password.
                 You can also submit without creating an account.
               </p>
@@ -564,8 +608,19 @@ export default function AthleteFormPage() {
 
       {step === 5 && (
         <div className="space-y-6">
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            <h2 className="text-2xl md:text-3xl font-display font-bold text-chalk mb-1">
+              Review & Submit
+            </h2>
+            <p className="text-chalk-dim text-sm">Step 5 of 5 — Confirm Details</p>
+          </motion.div>
+
           <Card className="p-6 bg-surface-2">
-            <h3 className="text-lg font-semibold text-chalk mb-4">Review Your Profile</h3>
+            <h3 className="text-lg font-semibold text-chalk mb-4">Your Profile</h3>
             <div className="space-y-3 text-sm">
               <div className="flex justify-between">
                 <span className="text-chalk-dim">Name</span>
@@ -598,17 +653,17 @@ export default function AthleteFormPage() {
             </div>
           </Card>
 
-          <div className="p-4 rounded-lg bg-azure/10 border border-azure/20 flex gap-3">
-            <Info size={20} className="text-azure flex-shrink-0 mt-0.5" />
-            <p className="text-sm text-chalk-dim">
+          <div className="p-4 rounded-brut bg-azure border-[3px] border-line shadow-brut flex gap-3">
+            <Info size={20} className="text-white flex-shrink-0 mt-0.5" />
+            <p className="text-sm text-white">
               By submitting, you agree to the NextPlay Collective's Terms of Service and Privacy
               Policy. Your profile will be used to match you with relevant brand partnerships.
             </p>
           </div>
 
           {errors.name && (
-            <div className="p-3 rounded-lg bg-blaze/10 border border-blaze/20">
-              <p className="text-sm text-blaze">{errors.name}</p>
+            <div className="p-3 rounded-brut bg-blaze border-[3px] border-line shadow-brut">
+              <p className="text-sm text-black font-bold">{errors.name}</p>
             </div>
           )}
         </div>

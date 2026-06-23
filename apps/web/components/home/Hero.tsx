@@ -14,35 +14,9 @@ export const Hero: React.FC = () => {
   const words = ["Find Your", "Authentic", "Partnership"];
 
   return (
-    <section className="relative w-full h-screen min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Video background layer with fallback gradient */}
-      <div className="absolute inset-0 -z-10">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Crect fill='%231a1f2e' width='1920' height='1080'/%3E%3C/svg%3E"
-          className="w-full h-full object-cover"
-        >
-          <source
-            src="https://videos.pexels.com/video-files/3209803/3209803-sd_640_360_24fps.mp4"
-            type="video/mp4"
-          />
-        </video>
-
-        {/* Dark overlay for text contrast and brand mood */}
-        <div className="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/50 to-ink/80" />
-
-        {/* Animated accent gradient overlay */}
-        <motion.div
-          className="absolute inset-0 bg-gradient-to-r from-blaze/0 via-blaze/10 to-volt/0"
-          animate={{
-            opacity: [0.3, 0.5, 0.3]
-          }}
-          transition={{ duration: 4, repeat: Infinity }}
-        />
-      </div>
+    <section className="relative w-full h-screen min-h-screen flex items-center justify-center overflow-hidden bg-ink">
+      {/* Flat solid color background with no gradients */}
+      <div className="absolute inset-0 -z-10 bg-ink" />
 
       {/* Content container */}
       <div className="relative z-10 px-4 sm:px-6 md:px-8 max-w-5xl mx-auto text-center">
@@ -53,13 +27,11 @@ export const Hero: React.FC = () => {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="mb-6 md:mb-8"
         >
-          <p className="text-volt text-sm md:text-base font-semibold uppercase tracking-kicker">
-            Rule-Based NIL Matchmaking
-          </p>
+          <span className="kicker">Rule-Based NIL Matchmaking</span>
         </motion.div>
 
         {/* Staggered word reveal headline */}
-        <motion.h1 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-tight uppercase mb-6 md:mb-8 tracking-headline">
+        <motion.h1 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-[1.1] uppercase mb-6 md:mb-8 tracking-headline text-chalk" style={{ fontSize: "clamp(3rem, 8vw, 5rem)" }}>
           {words.map((word, idx) => (
             <motion.div
               key={idx}
@@ -72,9 +44,13 @@ export const Hero: React.FC = () => {
               }}
               className="inline-block"
             >
-              <span className={idx === 1 ? "bg-blaze-volt bg-clip-text text-transparent" : ""}>
-                {word}
-              </span>
+              {idx === 1 ? (
+                <span className="bg-volt text-black px-2 py-1">
+                  {word}
+                </span>
+              ) : (
+                word
+              )}
               {idx < words.length - 1 && " "}
             </motion.div>
           ))}
@@ -107,7 +83,7 @@ export const Hero: React.FC = () => {
             <a href="/join/athlete">Find Your Match</a>
           </Button>
           <Button
-            variant="outline"
+            variant="volt"
             size="lg"
             asChild
             className="px-8 md:px-10"
@@ -122,7 +98,7 @@ export const Hero: React.FC = () => {
           animate={{ y: [0, 8, 0] }}
           transition={{ duration: 2, repeat: Infinity }}
         >
-          <div className="p-2 rounded-full border border-chalk/30 hover:border-chalk/60 transition-colors">
+          <div className="p-2 rounded-brut border-2 border-line hover:border-line transition-colors">
             <ChevronDown size={24} className="text-chalk" />
           </div>
         </motion.div>

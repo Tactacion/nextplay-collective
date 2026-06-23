@@ -59,8 +59,8 @@ export const TagInput = React.forwardRef<HTMLDivElement, TagInputProps>(
 
         <div
           className={cn(
-            "flex flex-wrap gap-2 p-3 rounded-lg border bg-surface-2 transition",
-            error ? "border-blaze/50" : "border-line focus-within:border-blaze"
+            "flex flex-wrap gap-2 p-3 rounded-brut border-[3px] bg-surface shadow-brut transition",
+            error ? "border-blaze" : "border-line focus-within:shadow-brut-lg"
           )}
         >
           {/* Selected tags */}

@@ -34,21 +34,28 @@ export const Tag = React.forwardRef<HTMLDivElement | HTMLButtonElement, TagProps
     ref
   ) => {
     const accentColor = {
-      blaze: "text-blaze",
-      volt: "text-volt",
-      azure: "text-azure",
-      gold: "text-gold"
+      blaze: "text-black",
+      volt: "text-black",
+      azure: "text-white",
+      gold: "text-black"
     }[accent];
 
     const accentBg = {
-      blaze: "bg-blaze/10 border-blaze/30",
-      volt: "bg-volt/10 border-volt/30",
-      azure: "bg-azure/10 border-azure/30",
-      gold: "bg-gold/10 border-gold/30"
+      blaze: "bg-blaze border-[3px] border-line",
+      volt: "bg-volt border-[3px] border-line",
+      azure: "bg-azure border-[3px] border-line",
+      gold: "bg-gold border-[3px] border-line"
+    }[accent];
+
+    const accentBgUnselected = {
+      blaze: "border-[3px] border-line",
+      volt: "border-[3px] border-line",
+      azure: "border-[3px] border-line",
+      gold: "border-[3px] border-line"
     }[accent];
 
     const baseClasses = cn(
-      "inline-flex items-center gap-2 px-3 py-1.5 rounded-full font-sans text-sm border transition",
+      "inline-flex items-center gap-2 px-3 py-1.5 rounded-brut font-sans font-bold text-sm border transition shadow-brut-sm",
       className
     );
 
@@ -60,12 +67,12 @@ export const Tag = React.forwardRef<HTMLDivElement | HTMLButtonElement, TagProps
           className={cn(
             baseClasses,
             isSelected
-              ? `${accentBg} ${accentColor} font-semibold`
-              : "border-line bg-surface-2 text-chalk-dim hover:border-chalk-dim"
+              ? `${accentBg} ${accentColor} font-extrabold`
+              : `${accentBgUnselected} bg-surface text-chalk hover:shadow-brut brut-hover`
           )}
           onClick={onSelect}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
+          whileHover={isSelected ? {} : { x: -1, y: -1 }}
+          whileTap={isSelected ? {} : { x: 0, y: 0 }}
         >
           {label}
           {isSelected && <span className="text-xs">✓</span>}
@@ -81,7 +88,7 @@ export const Tag = React.forwardRef<HTMLDivElement | HTMLButtonElement, TagProps
             baseClasses,
             accentBg,
             accentColor,
-            "border"
+            "inline-flex"
           )}
           layout
           initial={{ opacity: 0, scale: 0.9 }}
@@ -92,11 +99,11 @@ export const Tag = React.forwardRef<HTMLDivElement | HTMLButtonElement, TagProps
           <motion.button
             type="button"
             onClick={onRemove}
-            className="ml-1 rounded-full hover:bg-surface/50 p-0.5 transition"
-            whileHover={{ scale: 1.15 }}
-            whileTap={{ scale: 0.85 }}
+            className="ml-1 rounded-brut hover:opacity-70 p-0.5 transition"
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.9 }}
           >
-            <X size={14} />
+            <X size={14} strokeWidth={3} />
           </motion.button>
         </motion.div>
       );
@@ -108,7 +115,7 @@ export const Tag = React.forwardRef<HTMLDivElement | HTMLButtonElement, TagProps
         ref={ref as React.Ref<HTMLDivElement>}
         className={cn(
           baseClasses,
-          "border-line bg-surface-2 text-chalk"
+          "border-[3px] border-line bg-surface text-chalk"
         )}
       >
         {label}

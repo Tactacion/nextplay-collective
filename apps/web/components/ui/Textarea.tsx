@@ -5,7 +5,7 @@
  * Labelled textarea with animated floating label
  */
 
-import React, { useState } from "react";
+import React, { useState, useId } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 
@@ -21,9 +21,10 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     { className, label, error, helperText, id, onFocus, onBlur, ...props },
     ref
   ) => {
+    const generatedId = useId();
     const [isFocused, setIsFocused] = useState(false);
     const [hasValue, setHasValue] = useState(!!props.value);
-    const computedId = id || `textarea-${Math.random().toString(36).substr(2, 9)}`;
+    const computedId = id || `textarea-${generatedId}`;
 
     const handleFocus = (e: React.FocusEvent<HTMLTextAreaElement>) => {
       setIsFocused(true);

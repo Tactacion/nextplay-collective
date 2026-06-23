@@ -49,7 +49,7 @@ function StatCard({
   return (
     <motion.div
       className={cn(
-        "p-4 rounded-xl border border-line bg-surface-2",
+        "p-4 rounded-brut border-[2px] border-line bg-surface",
         colorBgClasses[color]
       )}
       initial={{ opacity: 0, y: 10 }}
@@ -131,7 +131,7 @@ export const AnalyticsPanel = React.forwardRef<
         <StatCard
           label="Followers"
           value={formatNumber(profile.followers)}
-          color="volt"
+          color="blaze"
           sparkData={followerSparkData}
         />
 
@@ -154,13 +154,13 @@ export const AnalyticsPanel = React.forwardRef<
           label="Top Match Score"
           value={Math.round(topScore)}
           unit="/100"
-          color="gold"
+          color="blaze"
         />
       </div>
 
       {/* Horizontal bar for total matches */}
       <motion.div
-        className="p-4 rounded-xl border border-line bg-surface-2 bg-volt/10"
+        className="p-4 rounded-brut border-[2px] border-line bg-surface bg-volt/10"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.2, duration: 0.3 }}
@@ -169,14 +169,14 @@ export const AnalyticsPanel = React.forwardRef<
           <label className="text-xs font-semibold text-chalk-dim uppercase tracking-wider">
             Total Matches
           </label>
-          <span className="text-sm font-semibold text-volt">
+          <span className="text-sm font-semibold text-chalk">
             {totalMatches} match{totalMatches !== 1 ? "es" : ""}
           </span>
         </div>
 
-        <div className="w-full h-2 bg-surface rounded-full overflow-hidden">
+        <div className="w-full h-3 bg-surface border border-line rounded-brut overflow-hidden">
           <motion.div
-            className="h-full bg-gradient-to-r from-volt to-blaze rounded-full"
+            className="h-full bg-volt"
             initial={{ width: 0 }}
             animate={{ width: `${Math.min(100, (totalMatches / 50) * 100)}%` }}
             transition={{ delay: 0.3, duration: 0.6, ease: "easeOut" }}

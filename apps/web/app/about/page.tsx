@@ -53,27 +53,15 @@ export default function AboutPage() {
   return (
     <div className="bg-ink">
       {/* Hero Section */}
-      <section className="relative py-16 md:py-24 px-4 sm:px-6 md:px-8 border-b border-line overflow-hidden">
-        {/* Animated accent */}
-        <motion.div
-          className="absolute inset-0 -z-10"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 0.5 }}
-          transition={{ duration: 1 }}
-        >
-          <div className="absolute inset-0 bg-gradient-to-br from-blaze/10 via-transparent to-volt/10" />
-        </motion.div>
-
+      <section className="relative py-16 md:py-24 px-4 sm:px-6 md:px-8 border-b border-[3px] border-line overflow-hidden">
         <motion.div
           className="max-w-4xl mx-auto text-center"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <p className="text-volt text-sm md:text-base font-semibold uppercase tracking-kicker mb-3">
-            About Us
-          </p>
-          <h1 className="font-display text-5xl md:text-6xl font-bold uppercase mb-6 tracking-headline">
+          <span className="kicker mb-3">About Us</span>
+          <h1 className="font-display text-5xl md:text-6xl font-bold uppercase mb-6 tracking-headline text-chalk">
             Authentic Partnerships at Scale
           </h1>
           <p className="text-chalk-dim text-lg md:text-xl leading-relaxed">
@@ -85,7 +73,7 @@ export default function AboutPage() {
       </section>
 
       {/* Mission Section */}
-      <section className="py-16 md:py-24 px-4 sm:px-6 md:px-8 border-b border-line">
+      <section className="py-16 md:py-24 px-4 sm:px-6 md:px-8 border-b border-[3px] border-line">
         <div className="max-w-4xl mx-auto">
           <motion.div
             variants={sectionVariants}
@@ -116,7 +104,7 @@ export default function AboutPage() {
       </section>
 
       {/* Values Grid */}
-      <section className="py-16 md:py-24 px-4 sm:px-6 md:px-8 border-b border-line bg-surface">
+      <section className="py-16 md:py-24 px-4 sm:px-6 md:px-8 border-b border-[3px] border-line bg-surface">
         <div className="max-w-6xl mx-auto">
           <motion.h2
             initial={{ opacity: 0, y: -20 }}
@@ -142,11 +130,11 @@ export default function AboutPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1, duration: 0.6 }}
-                className="p-6 md:p-8 rounded-xl border border-line bg-ink hover:border-blaze/50 transition-colors"
+                className="panel brut-hover"
               >
                 <div className="flex items-start gap-4">
-                  <div className="flex-shrink-0 p-3 rounded-lg bg-blaze/10">
-                    <div className="text-blaze">{value.icon}</div>
+                  <div className="flex-shrink-0 p-3 rounded-brut bg-volt border-2 border-line">
+                    <div className="text-black">{value.icon}</div>
                   </div>
                   <div className="flex-1">
                     <h3 className="font-display text-xl font-bold uppercase mb-2 tracking-headline">
@@ -164,7 +152,7 @@ export default function AboutPage() {
       </section>
 
       {/* Privacy & Security Section */}
-      <section className="py-16 md:py-24 px-4 sm:px-6 md:px-8 border-b border-line">
+      <section className="py-16 md:py-24 px-4 sm:px-6 md:px-8 border-b border-[3px] border-line">
         <div className="max-w-4xl mx-auto">
           <motion.div
             variants={sectionVariants}
@@ -188,12 +176,12 @@ export default function AboutPage() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="mb-8 p-6 md:p-8 rounded-xl border-2 border-volt/50 bg-volt/5"
+            className="mb-8 p-6 md:p-8 rounded-brut border-2 border-volt bg-surface shadow-brut"
           >
             <div className="flex items-start gap-3 mb-4">
-              <Shield size={24} className="text-volt flex-shrink-0 mt-1" />
+              <Shield size={24} className="text-black flex-shrink-0 mt-1" />
               <div className="flex-1">
-                <h3 className="font-display text-lg font-bold uppercase mb-3 tracking-headline text-volt">
+                <h3 className="font-display text-lg font-bold uppercase mb-3 tracking-headline text-chalk">
                   DoIT Privacy & Cybersecurity Review
                 </h3>
                 <p className="text-chalk-dim text-sm leading-relaxed">
@@ -243,7 +231,7 @@ export default function AboutPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1, duration: 0.6 }}
-                className="p-4 rounded-lg border border-line bg-surface"
+                className="p-4 panel"
               >
                 <h4 className="font-display font-bold uppercase mb-2 text-chalk tracking-tight text-sm">
                   {item.title}
@@ -256,7 +244,7 @@ export default function AboutPage() {
       </section>
 
       {/* GDPR-Style Consent Section */}
-      <section className="py-16 md:py-24 px-4 sm:px-6 md:px-8 border-b border-line bg-surface">
+      <section className="py-16 md:py-24 px-4 sm:px-6 md:px-8 border-b border-[3px] border-line bg-surface">
         <div className="max-w-4xl mx-auto">
           <motion.div
             variants={sectionVariants}
@@ -289,7 +277,7 @@ export default function AboutPage() {
                   transition={{ delay: idx * 0.1, duration: 0.6 }}
                   className="flex items-start gap-3 text-chalk-dim text-base"
                 >
-                  <span className="text-volt font-bold text-lg flex-shrink-0 mt-1">✓</span>
+                  <span className="text-blaze font-bold text-lg flex-shrink-0 mt-1">✓</span>
                   <span>{item}</span>
                 </motion.li>
               ))}
@@ -302,15 +290,14 @@ export default function AboutPage() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="p-6 rounded-lg border border-volt/30 bg-volt/5"
+            className="p-6 panel"
           >
             <label className="flex items-start gap-4 cursor-pointer group">
               <motion.input
                 type="checkbox"
                 checked={consentAgreed}
                 onChange={(e) => setConsentAgreed(e.target.checked)}
-                className="mt-1 w-5 h-5 rounded border-2 border-volt cursor-pointer accent-volt flex-shrink-0"
-                whileHover={{ scale: 1.05 }}
+                className="mt-1 w-5 h-5 rounded-brut border-2 border-line cursor-pointer accent-volt flex-shrink-0"
               />
               <span className="text-chalk text-sm leading-relaxed group-hover:text-chalk/80 transition-colors">
                 <span className="font-semibold">I understand and consent</span> to the collection and use of my

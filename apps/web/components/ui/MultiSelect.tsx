@@ -83,14 +83,15 @@ export const MultiSelect = React.forwardRef<HTMLDivElement, MultiSelectProps>(
                   key={option}
                   type="button"
                   className={cn(
-                    "w-full text-left px-3 py-2 rounded-lg border border-line bg-surface-2",
-                    "text-chalk hover:border-blaze hover:bg-surface transition"
+                    "w-full text-left px-3 py-2 rounded-brut border-[3px] border-line bg-surface",
+                    "text-chalk font-medium shadow-brut-sm brut-hover transition"
                   )}
                   onClick={() => handleSelect(option)}
                   initial={{ opacity: 0, x: -12 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -12 }}
-                  whileHover={{ paddingLeft: 16 }}
+                  whileHover={{ x: -1, y: -1 }}
+                  whileTap={{ x: 0, y: 0 }}
                 >
                   {option}
                 </motion.button>
@@ -102,11 +103,12 @@ export const MultiSelect = React.forwardRef<HTMLDivElement, MultiSelectProps>(
             <motion.button
               type="button"
               className={cn(
-                "w-full text-sm text-azure font-semibold py-2 rounded-lg",
-                "hover:bg-surface-2 transition"
+                "w-full text-sm text-azure font-bold py-2 rounded-brut border-[3px] border-azure",
+                "bg-surface shadow-brut-sm hover:bg-azure hover:text-white transition"
               )}
               onClick={() => setIsExpanded(!isExpanded)}
-              whileHover={{ scale: 1.02 }}
+              whileHover={{ x: -1, y: -1 }}
+              whileTap={{ x: 0, y: 0 }}
             >
               {isExpanded
                 ? "Show less"

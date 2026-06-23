@@ -34,8 +34,8 @@ export const ProfileHeader = React.forwardRef<HTMLDivElement, ProfileHeaderProps
       <motion.div
         ref={ref}
         className={cn(
-          "relative flex gap-6 items-start p-6 rounded-2xl border border-line bg-gradient-to-r from-surface to-surface-2",
-          "shadow-md",
+          "relative flex flex-col md:flex-row gap-4 md:gap-6 items-start md:items-start p-6 rounded-brut border-[3px] border-line bg-surface",
+          "shadow-brut",
           className
         )}
         initial={{ opacity: 0, y: -20 }}
@@ -49,11 +49,12 @@ export const ProfileHeader = React.forwardRef<HTMLDivElement, ProfileHeaderProps
               <img
                 src={profile.photoUrl}
                 alt={profile.name}
-                className="w-24 h-24 rounded-full object-cover border-4 border-blaze"
+                className="rounded-full object-cover border-4 border-blaze"
+                style={{ width: "clamp(3rem, 20vw, 6rem)", height: "clamp(3rem, 20vw, 6rem)" }}
               />
             ) : (
-              <div className="w-24 h-24 rounded-full bg-surface-2 border-4 border-blaze flex items-center justify-center">
-                <span className="text-3xl font-bold text-chalk">
+              <div className="rounded-full bg-surface-2 border-4 border-blaze flex items-center justify-center" style={{ width: "clamp(3rem, 20vw, 6rem)", height: "clamp(3rem, 20vw, 6rem)" }}>
+                <span className="font-bold text-chalk" style={{ fontSize: "clamp(1.5rem, 8vw, 2rem)" }}>
                   {profile.name[0]?.toUpperCase()}
                 </span>
               </div>
@@ -62,11 +63,12 @@ export const ProfileHeader = React.forwardRef<HTMLDivElement, ProfileHeaderProps
             <img
               src={profile.logoUrl}
               alt={profile.name}
-              className="w-24 h-24 rounded-lg object-cover border-4 border-volt"
+              className="rounded-lg object-cover border-4 border-volt"
+              style={{ width: "clamp(3rem, 20vw, 6rem)", height: "clamp(3rem, 20vw, 6rem)" }}
             />
           ) : (
-            <div className="w-24 h-24 rounded-lg bg-surface-2 border-4 border-volt flex items-center justify-center">
-              <span className="text-2xl font-bold text-chalk">
+            <div className="rounded-lg bg-surface-2 border-4 border-volt flex items-center justify-center" style={{ width: "clamp(3rem, 20vw, 6rem)", height: "clamp(3rem, 20vw, 6rem)" }}>
+              <span className="font-bold text-chalk" style={{ fontSize: "clamp(1.5rem, 8vw, 2rem)" }}>
                 {profile.name[0]?.toUpperCase()}
               </span>
             </div>
@@ -75,10 +77,10 @@ export const ProfileHeader = React.forwardRef<HTMLDivElement, ProfileHeaderProps
 
         {/* Info section */}
         <div className="flex-1">
-          <div className="flex items-start justify-between mb-3">
-            <div>
-              <h1 className="headline text-3xl mb-1">{profile.name}</h1>
-              <div className="flex items-center gap-3">
+          <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 md:gap-0 mb-3">
+            <div className="flex-1">
+              <h1 className="headline mb-1" style={{ fontSize: "clamp(1.5rem, 5vw, 1.875rem)" }}>{profile.name}</h1>
+              <div className="flex flex-wrap items-center gap-3">
                 <Tag
                   label={isAthlete ? "Athlete" : "Brand"}
                   variant="default"
@@ -101,7 +103,7 @@ export const ProfileHeader = React.forwardRef<HTMLDivElement, ProfileHeaderProps
                   variant="outline"
                   size="sm"
                   onClick={onEdit}
-                  className="flex items-center gap-2"
+                  className="flex items-center gap-2 flex-shrink-0"
                 >
                   <Edit2 size={16} />
                   Edit

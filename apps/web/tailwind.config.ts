@@ -1,10 +1,10 @@
 import type { Config } from "tailwindcss";
 
 /**
- * NextPlay Collective — "Jersey" theme.
- * Colors are CSS-variable backed (see app/globals.css) so the dark-mode toggle
- * can swap the whole palette with a smooth transition. Use the semantic tokens
- * (ink, surface, chalk, blaze, volt, azure, gold) — never raw hex in components.
+ * NextPlay Collective — NEO-BRUTALIST "Jersey" theme.
+ * Flat color blocks, thick borders, HARD offset shadows (no blur), NO gradients.
+ * Colors are CSS-variable backed (see app/globals.css). Use semantic tokens only:
+ * ink, surface, surface-2, line, chalk, chalk-dim, blaze, volt, azure, gold.
  */
 const config: Config = {
   darkMode: "class",
@@ -30,44 +30,55 @@ const config: Config = {
       },
       fontFamily: {
         display: ["var(--font-display)", "Archivo", "system-ui", "sans-serif"],
-        sans: ["var(--font-sans)", "Inter", "system-ui", "sans-serif"]
+        sans: ["var(--font-sans)", "Inter", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"]
       },
       letterSpacing: {
         headline: "-0.02em",
-        kicker: "0.18em"
+        kicker: "0.16em"
       },
+      // Brutalism = square / barely-rounded corners
       borderRadius: {
-        xl2: "1.25rem"
+        brut: "3px",
+        xl2: "4px"
       },
+      borderWidth: {
+        3: "3px"
+      },
+      // HARD offset shadows (no blur), cast in the border/line color
       boxShadow: {
-        glow: "0 0 0 1px rgb(var(--c-blaze) / 0.4), 0 8px 30px rgb(var(--c-blaze) / 0.25)",
-        "glow-volt": "0 0 0 1px rgb(var(--c-volt) / 0.4), 0 8px 30px rgb(var(--c-volt) / 0.2)",
-        card: "0 1px 0 0 rgb(var(--c-line) / 0.6), 0 12px 40px -12px rgb(0 0 0 / 0.5)"
+        "brut-sm": "2px 2px 0 0 rgb(var(--c-line))",
+        brut: "4px 4px 0 0 rgb(var(--c-line))",
+        "brut-lg": "7px 7px 0 0 rgb(var(--c-line))",
+        "brut-xl": "10px 10px 0 0 rgb(var(--c-line))",
+        "brut-blaze": "5px 5px 0 0 rgb(var(--c-blaze))",
+        "brut-azure": "5px 5px 0 0 rgb(var(--c-azure))"
       },
       backgroundImage: {
+        // a faint structural grid (lines, NOT a color gradient)
         "grid-faint":
-          "linear-gradient(rgb(var(--c-line) / 0.35) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--c-line) / 0.35) 1px, transparent 1px)",
-        "blaze-volt": "linear-gradient(120deg, rgb(var(--c-blaze)), rgb(var(--c-volt)))"
+          "linear-gradient(rgb(var(--c-line) / 0.10) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--c-line) / 0.10) 1px, transparent 1px)",
+        // diagonal hazard stripes for accent bands
+        stripes:
+          "repeating-linear-gradient(45deg, rgb(var(--c-line)) 0 2px, transparent 2px 10px)"
       },
       keyframes: {
         "fade-up": {
-          "0%": { opacity: "0", transform: "translateY(12px)" },
+          "0%": { opacity: "0", transform: "translateY(14px)" },
           "100%": { opacity: "1", transform: "translateY(0)" }
         },
         marquee: {
           "0%": { transform: "translateX(0)" },
           "100%": { transform: "translateX(-50%)" }
         },
-        "pulse-ring": {
-          "0%": { boxShadow: "0 0 0 0 rgb(var(--c-blaze) / 0.5)" },
-          "70%": { boxShadow: "0 0 0 12px rgb(var(--c-blaze) / 0)" },
-          "100%": { boxShadow: "0 0 0 0 rgb(var(--c-blaze) / 0)" }
+        "shadow-pop": {
+          "0%": { boxShadow: "0 0 0 0 rgb(var(--c-line))" },
+          "100%": { boxShadow: "4px 4px 0 0 rgb(var(--c-line))" }
         }
       },
       animation: {
         "fade-up": "fade-up 0.5s ease-out both",
-        marquee: "marquee 22s linear infinite",
-        "pulse-ring": "pulse-ring 2s infinite"
+        marquee: "marquee 22s linear infinite"
       }
     }
   },
