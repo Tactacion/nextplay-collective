@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="920" height="500" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Overview: every data call from the web pages goes through lib/api.ts, which either fetches the Express API backed by PostgreSQL (live) or calls an offline store that runs a copy of the matching engine over an embedded dataset and localStorage.">
+  <title>NextPlay Collective overview: one API client, two back ends</title>
+  <desc>Pages call the API client. In live mode it fetches the Express routes, which score new profiles with the matching engine and store profiles and Match rows in PostgreSQL. In offline mode it calls the offline store, which reads the embedded dataset and localStorage and scores pairs with a client copy of the engine.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#52514e"/>
+    </marker>
+  </defs>
+
+  <!-- background card: solid, so the figure also reads on a dark page -->
+  <rect x="0.5" y="0.5" width="919" height="499" rx="10" fill="#fcfcfb" stroke="#e1e0d9"/>
+
+  <!-- group panel: the web app -->
+  <rect x="20" y="40" width="480" height="408" rx="10" fill="#f9f9f7" stroke="#e1e0d9"/>
+  <text x="36" y="62" font-size="12" fill="#898781">apps/web - Next.js, runs in the browser</text>
+
+  <!-- group panel: the API -->
+  <rect x="600" y="40" width="300" height="408" rx="10" fill="#f9f9f7" stroke="#e1e0d9"/>
+  <text x="616" y="62" font-size="12" fill="#898781">apps/api - Express, port 4000</text>
+
+  <!-- web: core boxes -->
+  <rect x="40" y="88" width="160" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="120" y="116" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Pages</text>
+  <text x="120" y="135" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">app/**/page.tsx</text>
+
+  <rect x="300" y="88" width="160" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="380" y="116" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">API client</text>
+  <text x="380" y="135" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">lib/api.ts route()</text>
+
+  <rect x="40" y="224" width="160" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="120" y="252" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Offline engine</text>
+  <text x="120" y="271" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">offline/engine.ts</text>
+
+  <rect x="300" y="224" width="160" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="380" y="252" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Offline store</text>
+  <text x="380" y="271" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">offline/store.ts</text>
+
+  <!-- web: state boxes -->
+  <rect x="40" y="360" width="160" height="64" rx="8" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="120" y="388" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Embedded dataset</text>
+  <text x="120" y="407" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">offline/dataset.ts</text>
+
+  <rect x="300" y="360" width="160" height="64" rx="8" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="380" y="388" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">localStorage</text>
+  <text x="380" y="407" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">npc-offline-*</text>
+
+  <!-- api: core boxes -->
+  <rect x="620" y="88" width="160" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="700" y="116" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Express routes</text>
+  <text x="700" y="135" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">src/routes/*.ts</text>
+
+  <rect x="620" y="224" width="160" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="700" y="252" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Matching engine</text>
+  <text x="700" y="271" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">src/matching/*.ts</text>
+
+  <!-- api: state box -->
+  <rect x="620" y="360" width="160" height="64" rx="8" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="700" y="388" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">PostgreSQL</text>
+  <text x="700" y="407" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">schema.prisma</text>
+
+  <!-- pages -> api client -->
+  <line x1="200" y1="120" x2="300" y2="120" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="250" y="110" text-anchor="middle" font-size="12" fill="#52514e">data calls</text>
+
+  <!-- api client <-> express routes (live) -->
+  <line x1="460" y1="109" x2="620" y2="109" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="540" y="99" text-anchor="middle" font-size="12" fill="#52514e">fetch /api/* (live)</text>
+  <line x1="620" y1="131" x2="460" y2="131" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="540" y="148" text-anchor="middle" font-size="12" fill="#52514e">JSON</text>
+
+  <!-- api client -> offline store -->
+  <line x1="380" y1="152" x2="380" y2="224" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="390" y="192" font-size="12" fill="#52514e">calls (offline)</text>
+
+  <!-- offline store -> offline engine -->
+  <line x1="300" y1="256" x2="200" y2="256" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="250" y="246" text-anchor="middle" font-size="12" fill="#52514e">scores pairs</text>
+
+  <!-- embedded dataset -> offline store -->
+  <polyline points="120,360 120,324 330,324 330,288" fill="none" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="225" y="316" text-anchor="middle" font-size="12" fill="#52514e">13 athletes, 9 brands</text>
+
+  <!-- offline store <-> localStorage -->
+  <line x1="395" y1="288" x2="395" y2="360" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="387" y="344" text-anchor="end" font-size="12" fill="#52514e">saves</text>
+  <line x1="417" y1="360" x2="417" y2="288" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="425" y="344" font-size="12" fill="#52514e">loads</text>
+
+  <!-- express routes -> matching engine -> postgres -->
+  <line x1="700" y1="152" x2="700" y2="224" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="710" y="192" font-size="12" fill="#52514e">scores new profile</text>
+  <line x1="700" y1="288" x2="700" y2="360" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="710" y="328" font-size="12" fill="#52514e">upserts Match rows</text>
+
+  <!-- express routes -> postgres (Prisma) -->
+  <polyline points="780,120 850,120 850,392 780,392" fill="none" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="842" y="260" text-anchor="end" font-size="12" fill="#52514e">profiles</text>
+
+  <!-- legend: the two box kinds repeat -->
+  <rect x="20" y="464" width="14" height="14" rx="3" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="42" y="476" font-size="12" fill="#52514e">core logic</text>
+  <rect x="126" y="464" width="14" height="14" rx="3" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="148" y="476" font-size="12" fill="#52514e">state</text>
+</svg>
