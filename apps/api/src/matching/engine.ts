@@ -65,44 +65,25 @@ function geographyMatch(athleteGeo: string[], brandGeo: string[]): number {
 
 /**
  * Budget range overlap logic.
- * Both ranges: overlap = 100, adjacent/partial = 60, none = 20.
- * One or both missing: 50 (neutral).
+ * Complete overlapping ranges = 100; incomplete but possibly compatible = 50.
+ * Invalid or provably disjoint ranges = 0 (ineligible).
  */
 function budgetMatch(
-  athleteMin: number | null,
-  athleteMax: number | null,
-  brandMin: number | null,
-  brandMax: number | null
+  athleteMin: number | null | undefined,
+  athleteMax: number | null | undefined,
+  brandMin: number | null | undefined,
+  brandMax: number | null | undefined
 ): number {
-  // If either side missing, neutral
-  if (!athleteMin && !athleteMax) return 50;
-  if (!brandMin && !brandMax) return 50;
-
-  const aMin = athleteMin || 0;
-  const aMax = athleteMax || Number.MAX_SAFE_INTEGER;
-  const bMin = brandMin || 0;
-  const bMax = brandMax || Number.MAX_SAFE_INTEGER;
-
-  // Check for overlap
-  const overlapStart = Math.max(aMin, bMin);
-  const overlapEnd = Math.min(aMax, bMax);
-
-  if (overlapStart <= overlapEnd) {
-    // Full overlap
-    return 100;
-  }
-
-  // Check for adjacency (gap <= 10% of either range)
-  const aRange = aMax - aMin || 1;
-  const bRange = bMax - bMin || 1;
-  const gap = Math.min(Math.abs(aMin - bMax), Math.abs(bMin - aMax));
-  const tolerance = Math.max(aRange * 0.1, bRange * 0.1);
-
-  if (gap <= tolerance) {
-    return 60; // adjacent / partial overlap
-  }
-
-  return 20; // no overlap, not adjacent
+  const bounds = [athleteMin, athleteMax, brandMin, brandMax];
+  if (bounds.some(value => value != null && (!Number.isFinite(value) || value < 0))) return 0;
+  // An omitted endpoint is unbounded, but zero is an explicit dollar amount.
+  const aMin = athleteMin ?? 0;
+  const aMax = athleteMax ?? Infinity;
+  const bMin = brandMin ?? 0;
+  const bMax = brandMax ?? Infinity;
+  if (aMin > aMax || bMin > bMax || Math.max(aMin, bMin) > Math.min(aMax, bMax)) return 0;
+  // Incomplete ranges do not establish a confirmed agreement.
+  return bounds.some(value => value == null) ? 50 : 100;
 }
 
 /**
@@ -171,7 +152,7 @@ export function scoreMatch(athlete: AthleteProfile, brand: BrandProfile): ScoreR
     breakdown.opportunity * 0.05;
 
   return {
-    score: Math.round(score),
+    score: breakdown.budget === 0 ? 0 : Math.round(score),
     breakdown,
   };
 }
@@ -181,6 +162,7 @@ export function scoreMatch(athlete: AthleteProfile, brand: BrandProfile): ScoreR
  * Names the top 1-2 criteria; tone is trust-building and friendly.
  */
 export function explainMatch(athlete: AthleteProfile, brand: BrandProfile, breakdown: Breakdown): string {
+  if (breakdown.budget === 0) return "Not eligible: budget ranges are invalid or do not overlap.";
   // Find top 2 criteria by score
   const criteria = [
     { name: 'audience fit', score: breakdown.audienceFit },
@@ -189,7 +171,8 @@ export function explainMatch(athlete: AthleteProfile, brand: BrandProfile, break
     { name: 'shared values', score: breakdown.values },
     { name: 'budget compatibility', score: breakdown.budget },
     { name: 'opportunity type fit', score: breakdown.opportunity },
-  ].sort((a, b) => b.score - a.score);
+  ].filter(c => c.name !== "budget compatibility" || breakdown.budget === 100)
+    .sort((a, b) => b.score - a.score);
 
   const top1 = criteria[0];
   const top2 = criteria[1];
@@ -227,7 +210,8 @@ export function explainMatch(athlete: AthleteProfile, brand: BrandProfile, break
     detail = `aligned on ${athlete.contractTypes[0] || 'contract types'}`;
   }
 
-  return detail
+  const explanation = detail
     ? `${reason} — ${detail}.`
     : `${reason} for a potential partnership.`;
+  return breakdown.budget === 50 ? `${explanation} Budget compatibility is unconfirmed.` : explanation;
 }

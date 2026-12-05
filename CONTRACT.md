@@ -97,7 +97,7 @@ type MatchView = {
 
 ## 4. Matching engine (rule-based, weighted)
 
-File: `apps/api/src/matching/engine.ts`. Pure functions, fully unit-testable, **no ML**.
+Files: `apps/api/src/matching/engine.ts` and `apps/web/lib/offline/engine.ts`. Pure functions, fully unit-testable, **no ML**.
 Compute six sub-scores (each 0-100), combine with these weights (sum = 1.0), in this priority order:
 
 | Criterion       | Weight | How scored (0-100) |
@@ -106,15 +106,15 @@ Compute six sub-scores (each 0-100), combine with these weights (sum = 1.0), in 
 | sport           | 0.25   | does brand.interestAreas/values reference the athlete's sport(s)? overlap ×100, else partial |
 | geography       | 0.15   | overlap of geographicFocus tags (case-insensitive). "national"/"online"/empty brand = wildcard 70 |
 | values          | 0.15   | Jaccard overlap of values arrays ×100 |
-| budget          | 0.10   | do [athlete.budgetMin,Max] and [brand.budgetMin,Max] ranges overlap? overlap=100, adjacent=60, none=20; income tier considered |
+| budget          | 0.10   | complete overlapping ranges=100; incomplete but potentially compatible=50; invalid or disjoint=0 (ineligible) |
 | opportunity     | 0.05   | overlap of opportunityTypes / contractTypes ×100 |
 
-`score = round(Σ weightᵢ · subᵢ)`. Export `scoreMatch(athlete, brand) → { score, breakdown }`
+`score = round(Σ weightᵢ · subᵢ)` for eligible pairs; otherwise `score = 0`. Explicit zero is a valid dollar amount. Null or omitted endpoints are treated as unbounded for eligibility, not as confirmed budget compatibility. Export `scoreMatch(athlete, brand) → { score, breakdown }`
 and `explainMatch(athlete, brand, breakdown) → string`. The explanation names the 1–2 top-contributing
 criteria in plain language, e.g.:
 > "Strong fit — you both target Gen-Z fitness fans in the Midwest and share a focus on community & wellness."
 
-Persist matches to the `Match` table (upsert on `[athleteId, brandId]`). Only persist score ≥ 1.
+Form submissions and administrative recomputation persist eligible matches to the `Match` table (upsert on `[athleteId, brandId]`). Read endpoints and dashboards compute current recommendations without writing matches; budget-incompatible candidates are filtered in the database and checked again by the engine. Missing bounds remain eligible but explanations identify budget compatibility as unconfirmed. Only scores ≥ 1 are returned.
 
 ## 5. Interest-form payloads (frontend → `/api/forms/*`)
 

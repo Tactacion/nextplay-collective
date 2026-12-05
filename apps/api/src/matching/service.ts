@@ -1,15 +1,24 @@
 import { prisma } from '../db';
-import { scoreMatch, explainMatch, Breakdown } from './engine';
+import { scoreMatch, explainMatch } from './engine';
 import { MatchView } from '../types';
-import { decryptField } from '../crypto';
+
+/** Exclude only provably incompatible bounds; missing endpoints remain candidates. */
+function budgetCandidates(profile: { budgetMin: number | null; budgetMax: number | null }) {
+  return {
+    AND: [
+      ...(profile.budgetMin == null ? [] : [{ OR: [{ budgetMax: null }, { budgetMax: { gte: profile.budgetMin } }] }]),
+      ...(profile.budgetMax == null ? [] : [{ OR: [{ budgetMin: null }, { budgetMin: { lte: profile.budgetMax } }] }]),
+    ],
+  };
+}
 
 /**
  * Compute all matches for a given athlete against all brands in the database.
- * Upserts Match rows (only if score >= 1).
+ * Optionally upserts eligible Match rows; read paths do not write.
  * Returns sorted MatchView array (desc by score).
  */
-export async function computeMatchesForAthlete(athleteId: string): Promise<MatchView[]> {
-  const athlete = await prisma.athleteProfile.findUnique({
+export async function computeMatchesForAthlete(athleteId: string, persist = true, db = prisma): Promise<MatchView[]> {
+  const athlete = await db.athleteProfile.findUnique({
     where: { id: athleteId },
   });
 
@@ -17,7 +26,7 @@ export async function computeMatchesForAthlete(athleteId: string): Promise<Match
     throw new Error(`Athlete ${athleteId} not found`);
   }
 
-  const brands = await prisma.brandProfile.findMany();
+  const brands = await db.brandProfile.findMany({ where: budgetCandidates(athlete) });
   const matches: MatchView[] = [];
 
   for (const brand of brands) {
@@ -27,7 +36,7 @@ export async function computeMatchesForAthlete(athleteId: string): Promise<Match
     if (score >= 1) {
       const explanation = explainMatch(athlete, brand, breakdown);
 
-      await prisma.match.upsert({
+      if (persist) await db.match.upsert({
         where: {
           athleteId_brandId: {
             athleteId: athlete.id,
@@ -60,25 +69,25 @@ export async function computeMatchesForAthlete(athleteId: string): Promise<Match
           industry: brand.industry || undefined,
           geographicFocus: brand.geographicFocus,
           values: brand.values,
-          budgetMin: brand.budgetMin || undefined,
-          budgetMax: brand.budgetMax || undefined,
+          budgetMin: brand.budgetMin ?? undefined,
+          budgetMax: brand.budgetMax ?? undefined,
         },
       });
     }
   }
 
-  // Sort by score descending
-  matches.sort((a, b) => b.score - a.score);
+  // Deterministic ordering for equal scores.
+  matches.sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
   return matches;
 }
 
 /**
  * Compute all matches for a given brand against all athletes in the database.
- * Upserts Match rows (only if score >= 1).
+ * Optionally upserts eligible Match rows; read paths do not write.
  * Returns sorted MatchView array (desc by score).
  */
-export async function computeMatchesForBrand(brandId: string): Promise<MatchView[]> {
-  const brand = await prisma.brandProfile.findUnique({
+export async function computeMatchesForBrand(brandId: string, persist = true, db = prisma): Promise<MatchView[]> {
+  const brand = await db.brandProfile.findUnique({
     where: { id: brandId },
   });
 
@@ -86,7 +95,7 @@ export async function computeMatchesForBrand(brandId: string): Promise<MatchView
     throw new Error(`Brand ${brandId} not found`);
   }
 
-  const athletes = await prisma.athleteProfile.findMany();
+  const athletes = await db.athleteProfile.findMany({ where: budgetCandidates(brand) });
   const matches: MatchView[] = [];
 
   for (const athlete of athletes) {
@@ -96,7 +105,7 @@ export async function computeMatchesForBrand(brandId: string): Promise<MatchView
     if (score >= 1) {
       const explanation = explainMatch(athlete, brand, breakdown);
 
-      await prisma.match.upsert({
+      if (persist) await db.match.upsert({
         where: {
           athleteId_brandId: {
             athleteId: athlete.id,
@@ -136,8 +145,8 @@ export async function computeMatchesForBrand(brandId: string): Promise<MatchView
     }
   }
 
-  // Sort by score descending
-  matches.sort((a, b) => b.score - a.score);
+  // Deterministic ordering for equal scores.
+  matches.sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
   return matches;
 }
 
@@ -161,64 +170,12 @@ export async function recomputeAll(): Promise<number> {
   return totalMatches;
 }
 
-/**
- * Fetch persisted matches for an athlete from the database.
- * Returns MatchView array sorted by score (desc).
- */
-export async function getMatchesForAthlete(athleteId: string): Promise<MatchView[]> {
-  const matches = await prisma.match.findMany({
-    where: { athleteId },
-    include: {
-      brand: true,
-    },
-    orderBy: { score: 'desc' },
-  });
-
-  return matches.map((m) => ({
-    id: m.id,
-    score: m.score,
-    explanation: m.explanation,
-    breakdown: m.breakdown as unknown as Breakdown,
-    brand: {
-      id: m.brand.id,
-      name: m.brand.name,
-      logoUrl: m.brand.logoUrl || undefined,
-      industry: m.brand.industry || undefined,
-      geographicFocus: m.brand.geographicFocus,
-      values: m.brand.values,
-      budgetMin: m.brand.budgetMin || undefined,
-      budgetMax: m.brand.budgetMax || undefined,
-    },
-  }));
+/** Recompute from current profiles instead of trusting stale persisted scores. */
+export async function getMatchesForAthlete(athleteId: string, db = prisma): Promise<MatchView[]> {
+  return computeMatchesForAthlete(athleteId, false, db);
 }
 
-/**
- * Fetch persisted matches for a brand from the database.
- * Returns MatchView array sorted by score (desc).
- */
-export async function getMatchesForBrand(brandId: string): Promise<MatchView[]> {
-  const matches = await prisma.match.findMany({
-    where: { brandId },
-    include: {
-      athlete: true,
-    },
-    orderBy: { score: 'desc' },
-  });
-
-  return matches.map((m) => ({
-    id: m.id,
-    score: m.score,
-    explanation: m.explanation,
-    breakdown: m.breakdown as unknown as Breakdown,
-    athlete: {
-      id: m.athlete.id,
-      name: m.athlete.name,
-      photoUrl: m.athlete.photoUrl || undefined,
-      sports: m.athlete.sports,
-      followers: m.athlete.followers,
-      engagementRate: m.athlete.engagementRate,
-      geographicFocus: m.athlete.geographicFocus,
-      values: m.athlete.values,
-    },
-  }));
+/** Read-only matching against current profiles. */
+export async function getMatchesForBrand(brandId: string, db = prisma): Promise<MatchView[]> {
+  return computeMatchesForBrand(brandId, false, db);
 }
