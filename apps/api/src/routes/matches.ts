@@ -1,6 +1,6 @@
 import { Router, Request, Response } from 'express';
 import { prisma } from '../db';
-import { computeMatchesForAthlete, computeMatchesForBrand, recomputeAll, getMatchesForAthlete, getMatchesForBrand } from '../matching/service';
+import { recomputeAll, getMatchesForAthlete, getMatchesForBrand } from '../matching/service';
 import { requireAuth, requireRole } from '../auth/middleware';
 import { asyncHandler, ApiError } from '../lib/errors';
 
@@ -8,7 +8,7 @@ const router = Router();
 
 /**
  * GET /api/matches/athlete/:athleteId
- * Get matches for an athlete (fetches persisted matches, recomputes if none exist).
+ * Get current matches for an athlete without writing to the database.
  * Response: { items: MatchView[] }
  */
 router.get(
@@ -25,13 +25,7 @@ router.get(
       throw new ApiError(404, 'NOT_FOUND', 'Athlete not found');
     }
 
-    // Get existing matches
-    let matches = await getMatchesForAthlete(athleteId);
-
-    // If none exist, recompute
-    if (matches.length === 0) {
-      matches = await computeMatchesForAthlete(athleteId);
-    }
+    const matches = await getMatchesForAthlete(athleteId);
 
     res.json({ items: matches });
   })
@@ -56,13 +50,7 @@ router.get(
       throw new ApiError(404, 'NOT_FOUND', 'Brand not found');
     }
 
-    // Get existing matches
-    let matches = await getMatchesForBrand(brandId);
-
-    // If none exist, recompute
-    if (matches.length === 0) {
-      matches = await computeMatchesForBrand(brandId);
-    }
+    const matches = await getMatchesForBrand(brandId);
 
     res.json({ items: matches });
   })

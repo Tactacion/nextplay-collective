@@ -175,7 +175,7 @@ test('Budget overlap: adjacent/partial ranges', () => {
     `Expected budget 100 for overlapping ranges, got ${result.breakdown.budget}`);
 });
 
-test('Budget overlap: disjoint = 20', () => {
+test('Budget overlap: disjoint is ineligible', () => {
   const athlete = mockAthlete({
     budgetMin: 100000,
     budgetMax: 200000,
@@ -187,7 +187,8 @@ test('Budget overlap: disjoint = 20', () => {
   });
 
   const result = scoreMatch(athlete, brand);
-  assert.strictEqual(result.breakdown.budget, 20, 'Disjoint budget ranges should score 20');
+  assert.strictEqual(result.breakdown.budget, 0, 'Disjoint budget ranges are incompatible');
+  assert.strictEqual(result.score, 0, 'Other criteria cannot override incompatible budgets');
 });
 
 test('Budget: missing range = 50 (neutral)', () => {

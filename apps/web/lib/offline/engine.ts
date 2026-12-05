@@ -40,21 +40,16 @@ function budgetMatch(
   brandMin: number | null | undefined,
   brandMax: number | null | undefined
 ): number {
-  if (!athleteMin && !athleteMax) return 50;
-  if (!brandMin && !brandMax) return 50;
-  const aMin = athleteMin || 0;
-  const aMax = athleteMax || Number.MAX_SAFE_INTEGER;
-  const bMin = brandMin || 0;
-  const bMax = brandMax || Number.MAX_SAFE_INTEGER;
-  const overlapStart = Math.max(aMin, bMin);
-  const overlapEnd = Math.min(aMax, bMax);
-  if (overlapStart <= overlapEnd) return 100;
-  const aRange = aMax - aMin || 1;
-  const bRange = bMax - bMin || 1;
-  const gap = Math.min(Math.abs(aMin - bMax), Math.abs(bMin - aMax));
-  const tolerance = Math.max(aRange * 0.1, bRange * 0.1);
-  if (gap <= tolerance) return 60;
-  return 20;
+  const bounds = [athleteMin, athleteMax, brandMin, brandMax];
+  if (bounds.some(value => value != null && (!Number.isFinite(value) || value < 0))) return 0;
+  // An omitted endpoint is unbounded, but zero is an explicit dollar amount.
+  const aMin = athleteMin ?? 0;
+  const aMax = athleteMax ?? Infinity;
+  const bMin = brandMin ?? 0;
+  const bMax = brandMax ?? Infinity;
+  if (aMin > aMax || bMin > bMax || Math.max(aMin, bMin) > Math.min(aMax, bMax)) return 0;
+  // Incomplete ranges do not establish a confirmed agreement.
+  return bounds.some(value => value == null) ? 50 : 100;
 }
 
 function opportunityMatch(
@@ -101,7 +96,7 @@ export function scoreMatch(athlete: AthleteProfile, brand: BrandProfile): ScoreR
     breakdown.values * 0.15 +
     breakdown.budget * 0.1 +
     breakdown.opportunity * 0.05;
-  return { score: Math.round(score), breakdown };
+  return { score: breakdown.budget === 0 ? 0 : Math.round(score), breakdown };
 }
 
 export function explainMatch(
@@ -109,6 +104,7 @@ export function explainMatch(
   brand: BrandProfile,
   breakdown: MatchBreakdown
 ): string {
+  if (breakdown.budget === 0) return "Not eligible: budget ranges are invalid or do not overlap.";
   const criteria = [
     { name: "audience fit", score: breakdown.audienceFit },
     { name: "sports alignment", score: breakdown.sport },
@@ -116,7 +112,8 @@ export function explainMatch(
     { name: "shared values", score: breakdown.values },
     { name: "budget compatibility", score: breakdown.budget },
     { name: "opportunity type fit", score: breakdown.opportunity }
-  ].sort((a, b) => b.score - a.score);
+  ].filter(c => c.name !== "budget compatibility" || breakdown.budget === 100)
+    .sort((a, b) => b.score - a.score);
 
   const top1 = criteria[0];
   const top2 = criteria[1];
@@ -139,5 +136,6 @@ export function explainMatch(
   else if (top1.name === "budget compatibility") detail = `budget ranges are compatible`;
   else if (top1.name === "opportunity type fit") detail = `aligned on ${athlete.contractTypes[0] || "contract types"}`;
 
-  return detail ? `${reason} — ${detail}.` : `${reason} for a potential partnership.`;
+  const explanation = detail ? `${reason} — ${detail}.` : `${reason} for a potential partnership.`;
+  return breakdown.budget === 50 ? `${explanation} Budget compatibility is unconfirmed.` : explanation;
 }
